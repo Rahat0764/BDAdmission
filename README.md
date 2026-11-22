@@ -21,7 +21,7 @@ The Android app acts as a wrapper for the web view but seamlessly integrates pow
 ## ✨ Features
 
 * ⏱️ **Real-Time Countdown:** Precise tracking of months, days, hours, minutes, and seconds until the exam day.
-* 🏛️ **Multiple Universities:** Includes Dhaka University (DU), Jagannath University (JNU), Rajshahi University (RU), Chittagong University (CU), and MIST.
+* 🏛️ **Multiple Universities:** Includes Dhaka University (DU), Jahangirnagar University (JU), Rajshahi University (RU), Jagannath University (JnU), Chittagong University (CU), BUET, KUET, RUET, CUET, BUP, MIST, BUTEX, GST & Agriculture clusters, Medical (MBBS/BDS), and more.
 * 🎨 **Dynamic Themes:** The UI automatically shifts its color palette based on the selected university's crest.
 * 🌗 **Dark/Light Mode:** Full system support for both dark and light themes.
 * 📱 **Native Android Widget:** A beautifully designed home screen widget that displays the countdown and university info without needing to open the app.
