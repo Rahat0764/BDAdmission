@@ -1441,7 +1441,8 @@
       },
       applyFrom: '2026-12-10T11:00:00',
       applyTo: '2027-01-10T23:59:00',
-      applyWindowText: '১০ ডিসেম্বর ২০২৬ থেকে ১০ জানুয়ারি ২০২৭ (ফি জমা ১২ জানুয়ারি পর্যন্ত)',
+      feeTo: '2027-01-12T23:59:00',
+      applyWindowText: '১০ ডিসেম্বর ২০২৬ থেকে ১০ জানুয়ারি ২০২৭ (ফি জমা ১২ জানুয়ারি রাত ১১:৫৯টা পর্যন্ত)',
       applyUrl: 'https://admission.cu.ac.bd/',
       sourceUrl: 'https://www.prothomalo.com/education/admission/1y77b9fdlp',
       examNote: 'চট্টগ্রাম, ঢাকা ও রাজশাহীতে মূল ৪ ইউনিটের পরীক্ষা হবে। B1, B2 ও D1 উপ-ইউনিটের পরীক্ষা শুধুমাত্র চবি ক্যাম্পাসে অনুষ্ঠিত হবে। পোষ্য কোটা বাতিল করা হয়েছে।',
@@ -1666,6 +1667,8 @@
       },
       applyFrom: '2026-12-05T00:00:00',
       applyTo: '2026-12-31T23:59:00',
+      applyWindowText: '৫ ডিসেম্বর ২০২৬ থেকে ৩১ ডিসেম্বর ২০২৬ (রাত ১১:৫৯টা)',
+      admitCardText: '১৭–২৮ জানুয়ারি ২০২৭',
       applyUrl: 'https://applyonline.bmu.edu.bd/',
       sourceUrl: 'https://thedailycampus.com/admission-updates/284085',
       examNote: '২৬ নভেম্বর ২০২৬ প্রকাশিত ভর্তি বিজ্ঞপ্তি অনুযায়ী অনলাইনে আবেদন ৫–৩১ ডিসেম্বর ২০২৬ (applyonline.bmu.edu.bd), প্রবেশপত্র ডাউনলোড ১৭–২৮ জানুয়ারি ২০২৭। আগের ঘোষণার ২৯–৩০ ডিসেম্বরের পরিবর্তে পরীক্ষা হবে ২৯ ও ৩০ জানুয়ারি ২০২৭। যোগ্যতা: SSC ২০২৩/২০২৪ ও HSC ২০২৫/২০২৬; FEOS ও FET অনুষদে বিজ্ঞান বিভাগ থেকে পৃথকভাবে ন্যূনতম GPA ৩.৫০ ও মোট ৭.৫০, FMGP ও FSA অনুষদে যেকোনো বিভাগ থেকে পৃথকভাবে ন্যূনতম GPA ৩.০০ ও মোট ৭.০০ (সব বিষয়ে ন্যূনতম B গ্রেড)। মেধাতালিকা: MCQ ৭০% + HSC ২০% + SSC ১০%। কেন্দ্র: ঢাকা, চট্টগ্রাম, রংপুর, খুলনা ও রাজশাহী। ক্লাস শুরুর সম্ভাব্য সময় মে ২০২৭।',
@@ -1773,7 +1776,7 @@
     }
   };
 
-  const APP_VERSION = 'v13';
+  const APP_VERSION = 'v14';
   if (safeGetStorage('vc_appVersion') !== APP_VERSION) {
     safeClearPrefix('vc_');
     safeSetStorage('vc_appVersion', APP_VERSION);
