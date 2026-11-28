@@ -498,6 +498,68 @@
   }
   .info-trigger-btn:active { transform: scale(.94); }
 
+  /* Application list menu */
+  .app-list-group-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    color: var(--accent-blue-light);
+    margin: 4px 2px 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .app-list-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--modal-card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: border-color .2s, transform .15s;
+  }
+  .app-list-row:hover { transform: translateY(-1px); }
+  .app-list-row.current { border-color: var(--accent-blue-light); }
+  .app-list-row.expired { opacity: .52; filter: grayscale(.65); }
+  .app-list-row.expired .app-list-dates { text-decoration: line-through; }
+  .app-list-main { flex: 1; min-width: 0; }
+  .app-list-name {
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .app-list-dates {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.45;
+    margin-top: 2px;
+  }
+  .app-list-count {
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    margin-top: 2px;
+  }
+  .app-list-badge {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .app-list-badge.live { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+  .app-list-badge.fee { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+  .app-list-badge.upcoming { background: rgba(59, 130, 246, 0.16); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); }
+  .app-list-badge.waiting { background: rgba(148, 163, 184, 0.16); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.4); }
+  .app-list-badge.closed { background: rgba(239, 68, 68, 0.14); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.38); }
+  .app-list-link { flex-shrink: 0; }
+
   /* Compact Separate Application Deadline Countdown Bar in Header */
   .app-deadline-bar {
     position: relative;
@@ -1176,6 +1238,10 @@
       <button type="button" class="info-trigger-btn" id="headerInfoBtn" title="বিস্তারিত ভর্তি তথ্য ও আবেদন লিংক" aria-label="বিস্তারিত তথ্য">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
       </button>
+
+      <button type="button" class="info-trigger-btn" id="appListBtn" title="সকল আবেদনের তালিকা" aria-label="আবেদনের তালিকা">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+      </button>
     </div>
 
     <div class="app-deadline-bar" id="appDeadlineBar"></div>
@@ -1207,6 +1273,24 @@
       </button>
     </div>
     <div class="modal-body" id="modalBodyContent"></div>
+  </div>
+</div>
+
+<!-- Application List Menu Modal -->
+<div class="info-modal-backdrop" id="appListBackdrop" role="dialog" aria-modal="true">
+  <div class="info-modal-card">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div>
+          <div class="modal-uni-title">আবেদনের তালিকা</div>
+          <div class="modal-unit-subtitle">চলমান ও আসন্ন আবেদন, তারিখ ও সময়সহ</div>
+        </div>
+      </div>
+      <button type="button" class="modal-close-btn" id="appListCloseBtn" aria-label="বন্ধ করুন">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="appListBody"></div>
   </div>
 </div>
 
@@ -1423,6 +1507,7 @@
       },
       applyFrom: '2026-12-01T10:00:00',
       applyTo: '2027-01-07T15:00:00',
+      feeTo: '2027-01-08T15:00:00',
       applyWindowText: '১ ডিসেম্বর ২০২৬ (সকাল ১০:০০টা) থেকে ৭ জানুয়ারি ২০২৭ (বিকেল ৩:০০টা); ফি জমা ৮ জানুয়ারি বিকেল ৩:০০টা পর্যন্ত',
       applyUrl: 'https://www.buet.ac.bd/web/#/ugAdmission/1',
       sourceUrl: 'https://en.prothomalo.com/amp/story/youth/education/fxxhkdlchm',
@@ -1677,6 +1762,7 @@
       },
       applyFrom: '2026-11-25T18:30:00',
       applyTo: '2026-12-03T23:59:00',
+      feeTo: '2026-12-04T23:59:00',
       applyWindowText: '২৫ নভেম্বর ২০২৬ (সন্ধ্যা ৬:৩০টা) থেকে ৩ ডিসেম্বর ২০২৬ (রাত ১১:৫৯টা); ফি জমা ৪ ডিসেম্বর রাত ১১:৫৯টা পর্যন্ত',
       applyUrl: 'https://dgme.teletalk.com.bd/',
       sourceUrl: 'https://www.bd-pratidin.com/campus-online/2026/11/25/1330865',
@@ -1687,7 +1773,7 @@
     }
   };
 
-  const APP_VERSION = 'v11';
+  const APP_VERSION = 'v13';
   if (safeGetStorage('vc_appVersion') !== APP_VERSION) {
     safeClearPrefix('vc_');
     safeSetStorage('vc_appVersion', APP_VERSION);
@@ -1925,6 +2011,7 @@
     let label = '';
     let timerText = '';
     let dotClass = '';
+    let showApplyLink = true;
 
     if (uni.applyFrom && new Date(uni.applyFrom) > now) {
       const st = getStatus(uni.applyFrom, now);
@@ -1937,14 +2024,20 @@
         dotClass = '';
         label = 'আবেদন শেষ:';
         timerText = `${toBnNum(st.days)} দিন ${toBnNum(String(st.hours).padStart(2, '0'))}:${toBnNum(String(st.minutes).padStart(2, '0'))}:${toBnNum(String(st.seconds).padStart(2, '0'))}`;
+      } else if (uni.feeTo && getStatus(uni.feeTo, now).status === 'upcoming') {
+        const fst = getStatus(uni.feeTo, now);
+        dotClass = '';
+        label = 'ফি জমা শেষ:';
+        timerText = `${toBnNum(fst.days)} দিন ${toBnNum(String(fst.hours).padStart(2, '0'))}:${toBnNum(String(fst.minutes).padStart(2, '0'))}:${toBnNum(String(fst.seconds).padStart(2, '0'))}`;
       } else {
         dotClass = 'closed';
         label = 'আবেদনের সময় সমাপ্ত';
         timerText = '';
+        showApplyLink = false;
       }
     }
 
-    const applyLinkHtml = uni.applyUrl
+    const applyLinkHtml = (uni.applyUrl && showApplyLink)
       ? `<a href="${uni.applyUrl}" target="_blank" rel="noopener noreferrer" class="deadline-apply-mini">আবেদন লিংক</a>`
       : '';
 
@@ -1957,6 +2050,148 @@
       ${applyLinkHtml}`;
     bar.classList.add('visible');
   }
+
+  /* Application List Menu */
+  const appListBackdrop = document.getElementById('appListBackdrop');
+  const appListBody = document.getElementById('appListBody');
+
+  function fmtTimeBn(dateStr) {
+    const d = new Date(dateStr);
+    const h = d.getHours();
+    const period = h < 5 ? 'রাত' : h < 12 ? 'সকাল' : h < 16 ? 'দুপুর' : h < 19 ? 'বিকাল' : 'রাত';
+    const h12 = h % 12 || 12;
+    return `${period} ${toBnNum(h12)}:${toBnNum(String(d.getMinutes()).padStart(2, '0'))}টা`;
+  }
+
+  function fmtCountdownBn(target, now) {
+    const st = getStatus(target, now);
+    if (st.status !== 'upcoming') return '';
+    return `${toBnNum(st.days)} দিন ${toBnNum(String(st.hours).padStart(2, '0'))}:${toBnNum(String(st.minutes).padStart(2, '0'))}:${toBnNum(String(st.seconds).padStart(2, '0'))}`;
+  }
+
+  function getAppListItems(now) {
+    const items = Object.keys(UNIVERSITIES).map(key => {
+      const uni = UNIVERSITIES[key];
+      let state = 'waiting';
+      let sortKey = Number.MAX_SAFE_INTEGER;
+      let target = null;
+      let prefix = '';
+      if (uni.applyFrom && new Date(uni.applyFrom) > now) {
+        state = 'upcoming';
+        sortKey = new Date(uni.applyFrom).getTime();
+        target = uni.applyFrom;
+        prefix = 'শুরু হতে বাকি';
+      } else if (uni.applyTo && new Date(uni.applyTo) > now) {
+        state = 'live';
+        sortKey = new Date(uni.applyTo).getTime();
+        target = uni.applyTo;
+        prefix = 'শেষ হতে বাকি';
+      } else if (uni.feeTo && new Date(uni.feeTo) > now) {
+        state = 'fee';
+        sortKey = new Date(uni.feeTo).getTime();
+        target = uni.feeTo;
+        prefix = 'ফি জমা শেষ হতে বাকি';
+      } else if (uni.applyTo) {
+        state = 'closed';
+        sortKey = -new Date(uni.applyTo).getTime();
+      }
+      return { key, uni, state, sortKey, target, prefix };
+    });
+    const groupOrder = { live: 0, fee: 0, upcoming: 1, waiting: 2, closed: 3 };
+    items.sort((a, b) => (groupOrder[a.state] - groupOrder[b.state]) || (a.sortKey - b.sortKey));
+    return items;
+  }
+
+  function renderAppList() {
+    const now = new Date();
+    const items = getAppListItems(now);
+    const groups = [
+      { states: ['live', 'fee'], label: 'চলমান আবেদন' },
+      { states: ['upcoming'], label: 'আসন্ন আবেদন' },
+      { states: ['waiting'], label: 'বিজ্ঞপ্তির অপেক্ষায়' },
+      { states: ['closed'], label: 'শেষ হয়ে গেছে' }
+    ];
+    const badgeText = { live: 'চলমান', fee: 'ফি চলমান', upcoming: 'আসন্ন', waiting: 'বিজ্ঞপ্তি বাকি', closed: 'শেষ' };
+    let html = '';
+    groups.forEach(g => {
+      const rows = items.filter(it => g.states.includes(it.state));
+      if (!rows.length) return;
+      html += `<div class="app-list-group-label">${g.label}</div>`;
+      rows.forEach(it => {
+        const uni = it.uni;
+        const datesText = uni.applyWindowText || 'বিজ্ঞপ্তিতে প্রকাশিত হবে';
+        let countHtml = '';
+        if (it.state === 'live' || it.state === 'fee' || it.state === 'upcoming') {
+          const startText = it.state === 'upcoming' ? `শুরু: ${fmtFullDate(uni.applyFrom)}, ${fmtTimeBn(uni.applyFrom)} · ` : '';
+          countHtml = `<div class="app-list-count">${startText}${it.prefix}: <span data-cd-target="${it.target}" data-cd-prefix="">${fmtCountdownBn(it.target, now)}</span></div>`;
+        } else if (it.state === 'closed') {
+          countHtml = `<div class="app-list-count">শেষ হয়েছে: ${fmtFullDate(uni.applyTo)}, ${fmtTimeBn(uni.applyTo)}</div>`;
+        }
+        const showLink = uni.applyUrl && (it.state === 'live' || it.state === 'fee' || it.state === 'upcoming');
+        const linkHtml = showLink
+          ? `<a href="${uni.applyUrl}" target="_blank" rel="noopener noreferrer" class="deadline-apply-mini app-list-link" data-app-link="1">আবেদন লিংক</a>`
+          : '';
+        html += `
+        <div class="app-list-row ${it.state === 'closed' ? 'expired' : ''} ${it.key === currentUni ? 'current' : ''}" data-app-key="${it.key}">
+          <div class="app-list-main">
+            <div class="app-list-name">${uni.name}</div>
+            <div class="app-list-dates">${datesText}</div>
+            ${countHtml}
+          </div>
+          <span class="app-list-badge ${it.state}">${badgeText[it.state]}</span>
+          ${linkHtml}
+        </div>`;
+      });
+    });
+    appListBody.innerHTML = html;
+    appListBody.querySelectorAll('.app-list-row').forEach(row => {
+      row.addEventListener('click', (e) => {
+        if (e.target.closest('[data-app-link]')) return;
+        const picked = row.getAttribute('data-app-key');
+        closeAppList();
+        if (picked && picked !== currentUni) {
+          currentUni = picked;
+          currentUnitId = null;
+          refresh(true);
+        }
+      });
+    });
+  }
+
+  function updateAppListCountdowns() {
+    if (!appListBackdrop.classList.contains('open')) return;
+    const now = new Date();
+    let needRerender = false;
+    appListBody.querySelectorAll('[data-cd-target]').forEach(el => {
+      const target = el.getAttribute('data-cd-target');
+      const text = fmtCountdownBn(target, now);
+      if (!text) { needRerender = true; return; }
+      el.textContent = text;
+    });
+    if (needRerender) {
+      const scrollTop = appListBody.scrollTop;
+      renderAppList();
+      appListBody.scrollTop = scrollTop;
+    }
+  }
+
+  function openAppList() {
+    renderAppList();
+    appListBackdrop.classList.add('open');
+  }
+
+  function closeAppList() {
+    appListBackdrop.classList.remove('open');
+  }
+
+  document.getElementById('appListBtn').addEventListener('click', openAppList);
+  document.getElementById('appListCloseBtn').addEventListener('click', closeAppList);
+  appListBackdrop.addEventListener('click', (e) => {
+    if (e.target === appListBackdrop) closeAppList();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && appListBackdrop.classList.contains('open')) closeAppList();
+  });
 
   /* Floating Info Modal (`i` icon click) */
   let modalUnitId = null;
@@ -1996,6 +2231,12 @@
       const s = getStatus(uni.applyTo, now);
       if (s.status === 'upcoming') {
         return { prefix: 'আবেদন শেষ হতে বাকি', text: `${toBnNum(s.days)} দিন ${toBnNum(s.hours)} ঘণ্টা ${toBnNum(s.minutes)} মিনিট ${toBnNum(s.seconds)} সেকেন্ড` };
+      }
+      if (uni.feeTo) {
+        const fs = getStatus(uni.feeTo, now);
+        if (fs.status === 'upcoming') {
+          return { prefix: 'ফি জমা শেষ হতে বাকি', text: `${toBnNum(fs.days)} দিন ${toBnNum(fs.hours)} ঘণ্টা ${toBnNum(fs.minutes)} মিনিট ${toBnNum(fs.seconds)} সেকেন্ড` };
+        }
       }
       return { prefix: 'আবেদনের অবস্থা', text: 'আবেদনের সময় সমাপ্ত' };
     }
@@ -2278,6 +2519,7 @@
       saveState();
     }
     renderDeadlineBar();
+    updateAppListCountdowns();
     renderHero(force !== false);
     if (modalBackdrop.classList.contains('open')) {
       const dlDigits = document.getElementById('modalDeadlineDigits');
