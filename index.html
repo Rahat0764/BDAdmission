@@ -147,25 +147,31 @@
   }
 
   @media (min-width: 900px) {
-    .app-wrapper { max-width: 980px; height: min(750px, 90vh); flex-direction: row; }
-    .header-section { width: 43%; flex-shrink: 0; display: flex; flex-direction: column; justify-content: flex-start; border-right: 1px solid rgba(255, 255, 255, 0.12); border-bottom: none; }
-    .content-col { width: 57%; display: flex; flex-direction: column; min-height: 0; }
-    .list-section { flex: 1; min-height: 0; }
+    body { padding: 18px; }
+    .app-wrapper { width: 100%; max-width: 1440px; height: calc(100dvh - 36px); max-height: none; flex-direction: row; border-radius: 26px; }
+    .header-section { width: clamp(360px, 36vw, 520px); flex-shrink: 0; display: flex; flex-direction: column; justify-content: flex-start; border-right: 1px solid rgba(255, 255, 255, 0.12); border-bottom: none; padding: 22px 22px 24px; }
+    .content-col { flex: 1; width: auto; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+    .list-section { flex: 1; min-height: 0; padding: 20px 22px 24px; }
+    .exam-title { font-size: 24px; }
+    .countdown-value { font-size: 26px; }
+    .countdown-box { padding: 13px 8px 11px; }
+    .uni-logo { width: 46px; height: 46px; }
+    .dropdown-trigger { font-size: 15.5px; padding: 13px 38px 13px 15px; }
   }
 
-  @media (min-width: 1300px) {
-    body { padding: 32px; }
-    .app-wrapper { max-width: 1360px; height: min(820px, 92vh); border-radius: 34px; }
-    .header-section { width: 41%; padding: 26px 30px 32px; }
-    .content-col { width: 59%; }
-    .exam-title { font-size: 28px; }
-    .countdown-value { font-size: 28px; }
-    .countdown-box { padding: 14px 8px 12px; }
-    .list-section { padding: 22px 26px 26px; }
-    #unitsGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; align-content: start; }
+  @media (min-width: 1150px) {
+    #unitsGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-content: start; }
     .unit-card { margin-bottom: 0; }
-    .uni-logo { width: 48px; height: 48px; }
-    .dropdown-trigger { font-size: 16px; padding: 14px 38px 14px 16px; }
+  }
+
+  @media (min-width: 1500px) {
+    body { padding: 24px; }
+    .app-wrapper { max-width: 1680px; height: calc(100dvh - 48px); border-radius: 30px; }
+    .header-section { width: clamp(420px, 34vw, 560px); padding: 26px 28px 30px; }
+    .list-section { padding: 24px 28px 28px; }
+    #unitsGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .exam-title { font-size: 28px; }
+    .countdown-value { font-size: 29px; }
   }
 
   @media (max-width: 480px) {
@@ -334,7 +340,16 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     display: block;
+    min-width: 0;
   }
+  .trigger-name-full {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .trigger-name-short,
+  .trigger-name-tiny { display: none; }
 
   .select-arrow {
     position: absolute;
@@ -475,6 +490,7 @@
 
   /* Header i button */
   .info-trigger-btn {
+    position: relative;
     width: 42px;
     height: 42px;
     border-radius: 14px;
@@ -497,6 +513,26 @@
     transform: translateY(-1px) scale(1.04);
   }
   .info-trigger-btn:active { transform: scale(.94); }
+  .app-list-count-badge {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #ef4444;
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 5px 14px rgba(239, 68, 68, 0.45);
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 16px;
+    text-align: center;
+    pointer-events: none;
+  }
+  .app-list-count-badge[hidden] { display: none; }
 
   /* Application list menu */
   .app-list-group-label {
@@ -526,9 +562,27 @@
   .app-list-row.expired .app-list-dates { text-decoration: line-through; }
   .app-list-main { flex: 1; min-width: 0; }
   .app-list-name {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
     font-size: 13.5px;
     font-weight: 800;
     line-height: 1.3;
+    min-width: 0;
+  }
+  .app-list-short {
+    font-family: 'Inter', sans-serif;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.16);
+    color: var(--text-secondary);
+    flex-shrink: 0;
+  }
+  .app-list-full {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -559,6 +613,51 @@
   .app-list-badge.waiting { background: rgba(148, 163, 184, 0.16); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.4); }
   .app-list-badge.closed { background: rgba(239, 68, 68, 0.14); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.38); }
   .app-list-link { flex-shrink: 0; }
+
+  @media (max-width: 560px) {
+    .dropdown-trigger { padding: 8px 34px 8px 12px; }
+    .trigger-text { white-space: normal; }
+    .trigger-name-full { display: none; }
+    .trigger-name-short {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: .02em;
+    }
+    .trigger-name-tiny {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      opacity: .78;
+      white-space: normal;
+      margin-top: 2px;
+    }
+    .app-list-row { align-items: flex-start; }
+    .app-list-name { display: block; }
+    .app-list-short {
+      display: block;
+      width: max-content;
+      max-width: 100%;
+      padding: 0;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 14px;
+      line-height: 1.15;
+    }
+    .app-list-full {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.25;
+      margin-top: 1px;
+      white-space: normal;
+    }
+    .app-list-badge { margin-top: 2px; }
+  }
 
   /* Compact Separate Application Deadline Countdown Bar in Header */
   .app-deadline-bar {
@@ -1221,7 +1320,11 @@
       <img class="uni-logo" id="uniLogo" alt="" onload="this.style.display='block'" onerror="this.style.display='none'">
       <div class="select-inner" id="customDropdownWrap">
         <button type="button" class="dropdown-trigger" id="uniDropdownBtn" aria-expanded="false">
-          <span class="trigger-text" id="uniTriggerText">ঢাকা বিশ্ববিদ্যালয় (DU)</span>
+          <span class="trigger-text" id="uniTriggerText">
+            <span class="trigger-name-full" id="uniTriggerFull">ঢাকা বিশ্ববিদ্যালয় (DU)</span>
+            <span class="trigger-name-short" id="uniTriggerShort">DU</span>
+            <span class="trigger-name-tiny" id="uniTriggerTiny">ঢাকা বিশ্ববিদ্যালয়</span>
+          </span>
         </button>
         <svg class="select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
 
@@ -1241,6 +1344,7 @@
 
       <button type="button" class="info-trigger-btn" id="appListBtn" title="সকল আবেদনের তালিকা" aria-label="আবেদনের তালিকা">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+        <span class="app-list-count-badge" id="appListCountBadge" hidden>0</span>
       </button>
     </div>
 
@@ -1352,12 +1456,12 @@
       },
       applyFrom: '2026-11-11T12:00:00',
       applyTo: '2026-11-28T23:59:00',
-      applyWindowText: '১১ নভেম্বর ২০২৬ (দুপুর ১২:০০টা) থেকে ২৮ নভেম্বর ২০২৬ (রাত ১১:৫৯টা) — ২৩ নভেম্বরের বিশেষ বিজ্ঞপ্তিতে সময়সীমা ৩ দিন বাড়ানো হয়েছে',
+      applyWindowText: '১১ নভেম্বর ২০২৬ (দুপুর ১২:০০টা) থেকে ২৮ নভেম্বর ২০২৬ (রাত ১১:৫৯টা), ২৩ নভেম্বরের বিশেষ বিজ্ঞপ্তিতে সময়সীমা ৩ দিন বাড়ানো হয়েছে',
       admitCardText: 'IBA ও বিজ্ঞান ইউনিট: ২ ডিসেম্বর ২০২৬ বিকাল ৩:০০টা থেকে (IBA: ৫ ডিসেম্বর সকাল ৯:০০টা পর্যন্ত; বিজ্ঞান: ১২ ডিসেম্বর সকাল ১০:০০টা পর্যন্ত); কলা, আইন ও সামাজিক বিজ্ঞান, চারুকলা ও ব্যবসায় শিক্ষা ইউনিট: ৭ ডিসেম্বর ২০২৬ বিকাল ৩:০০টা থেকে পরীক্ষার দিন সকাল ১০:০০টা পর্যন্ত',
       applyUrl: 'https://admission.eis.du.ac.bd/',
       sourceUrl: 'https://www.prothomalo.com/education/admission/ye7sxu2cx5',
       classStart: '2027-03-28',
-      examNote: 'ভর্তি পরীক্ষা মোট ১২০ নম্বরে মূল্যায়ন করা হবে (পরীক্ষা ১০০ + SSC ও HSC জিপিএ ২০)। বিজ্ঞান, কলা ও ব্যবসায় শিক্ষা ইউনিটের পরীক্ষা ঢাকাসহ ৮টি বিভাগীয় শহরে অনুষ্ঠিত হবে। নোট: ১৮ নভেম্বরের হাইকোর্টের স্থগিতাদেশ ২৩ নভেম্বর আপিল বিভাগ স্থগিত করেছেন — পূর্বঘোষিত সূচিতেই (৫ ডিসেম্বর IBA দিয়ে শুরু) পরীক্ষা নিতে আর আইনি বাধা নেই।',
+      examNote: 'ভর্তি পরীক্ষা মোট ১২০ নম্বরে মূল্যায়ন করা হবে (পরীক্ষা ১০০ + SSC ও HSC জিপিএ ২০)। বিজ্ঞান, কলা ও ব্যবসায় শিক্ষা ইউনিটের পরীক্ষা ঢাকাসহ ৮টি বিভাগীয় শহরে অনুষ্ঠিত হবে। নোট: ১৮ নভেম্বরের হাইকোর্টের স্থগিতাদেশ ২৩ নভেম্বর আপিল বিভাগ স্থগিত করেছেন, পূর্বঘোষিত সূচিতেই (৫ ডিসেম্বর IBA দিয়ে শুরু) পরীক্ষা নিতে আর আইনি বাধা নেই।',
       units: [
         { id: 'iba', code: 'IBA', name: 'IBA Unit', sub: 'ব্যবসায় প্রশাসন ইনস্টিটিউট', date: '2026-12-05T10:00:00', fee: '৳১,৫০০', time: 'সকাল ১০:০০টা - দুপুর ১২:০০টা', method: '৭০ নম্বর MCQ (৯০ মিনিট) + ৩০ নম্বর বর্ণনামূলক (৩০ মিনিট); কেন্দ্র: শুধু ঢাকা' },
         { id: 'a', code: 'A', name: 'A Unit (বিজ্ঞান)', sub: 'বিজ্ঞান, জীববিজ্ঞান, ফার্মেসি, আর্থ অ্যান্ড এনভায়রনমেন্টাল সায়েন্সেস ও ইঞ্জিনিয়ারিং অনুষদ', date: '2026-12-12T11:00:00', fee: '৳১,২০০', time: 'সকাল ১১:০০টা - দুপুর ১২:৩০টা', method: '৬০ নম্বর MCQ (৪৫ মিনিট) + ৪০ নম্বর লিখিত (৪৫ মিনিট); কেন্দ্র: ৮টি বিভাগীয় শহর' },
@@ -1734,7 +1838,7 @@
       sourceUrl: 'https://bangla.bdnews24.com/samagrabangladesh/uhredg32ur',
       examNote: '২৫ নভেম্বর ২০২৬ স্টিয়ারিং কমিটির সভার সিদ্ধান্ত: আবেদন ১২ ডিসেম্বর ২০২৬ থেকে ৭ জানুয়ারি ২০২৭ পর্যন্ত admission.ruet.ac.bd-তে; পরীক্ষা ২৮ জানুয়ারি ২০২৭ (আগের ১৪ জানুয়ারি থেকে পিছিয়ে)। ১,২৩৫টি আসনের বিপরীতে বাছাইকৃত সর্বোচ্চ ১৮,০০০ শিক্ষার্থী পরীক্ষায় অংশ নেবে। যোগ্যতা: SSC ২০২৩/২০২৪ (ন্যূনতম জিপিএ ৪.০০) ও HSC ২০২৬; HSC-তে গণিত, পদার্থবিজ্ঞান ও রসায়নে মোট জিপিএ কমপক্ষে ১৩.০০ (প্রতিটিতে কমপক্ষে ৪.০০)।',
       units: [
-        { id: 'ug', code: 'UG', name: 'স্নাতক ভর্তি পরীক্ষা (ক ও খ গ্রুপ)', sub: 'ইঞ্জিনিয়ারিং, ইউআরপি ও স্থাপত্য', date: '2027-01-28T10:00:00', fee: 'সার্কুলারে ঘোষিত হবে', time: 'সকাল ১০:০০টা', method: 'এক ধাপে সম্পূর্ণ MCQ পরীক্ষা (স্থাপত্যে অঙ্কনসহ); কেন্দ্র: রুয়েট ক্যাম্পাস (রাজশাহী) ও বুয়েট (ঢাকা) — অভিন্ন প্রশ্নপত্র' }
+        { id: 'ug', code: 'UG', name: 'স্নাতক ভর্তি পরীক্ষা (ক ও খ গ্রুপ)', sub: 'ইঞ্জিনিয়ারিং, ইউআরপি ও স্থাপত্য', date: '2027-01-28T10:00:00', fee: 'সার্কুলারে ঘোষিত হবে', time: 'সকাল ১০:০০টা', method: 'এক ধাপে সম্পূর্ণ MCQ পরীক্ষা (স্থাপত্যে অঙ্কনসহ); কেন্দ্র: রুয়েট ক্যাম্পাস (রাজশাহী) ও বুয়েট (ঢাকা), অভিন্ন প্রশ্নপত্র' }
       ]
     },
     CUET: {
@@ -1787,15 +1891,15 @@
       applyTo: '2027-01-04T23:59:00',
       applyWindowText: '২৯ নভেম্বর ২০২৬ (দুপুর ১২টা) থেকে ৪ জানুয়ারি ২০২৭ (রাত ১১:৫৯টা); ফি আবেদনের পরবর্তী ২৪ ঘণ্টার মধ্যে',
       applyUrl: 'https://afmc.teletalk.com.bd/',
-      sourceUrl: 'https://thedailycampus.com/admission-updates/284306',
-      examNote: '২৬ নভেম্বর ২০২৬ আর্মড ফোর্সেস মেডিকেল কলেজের বিজ্ঞপ্তি: AFMC-এর ২৯তম ব্যাচ, পাঁচটি আর্মি মেডিকেল কলেজের ১৩তম ব্যাচ ও নেভি মেডিকেল কলেজ, চট্টগ্রামের ২য় ব্যাচে অভিন্ন প্রক্রিয়ায় ক্যাডেট হিসেবে ভর্তি। যোগ্যতা: HSC ২০২৫/২০২৬ ও SSC ২০২৩ সালের আগে নয়; SSC ও HSC উভয়ে বিজ্ঞান বিভাগ (HSC-তে জীববিজ্ঞান, পদার্থ ও রসায়ন আবশ্যিক), মোট জিপিএ কমপক্ষে ৮.৫০ এবং HSC-তে জীববিজ্ঞানে কমপক্ষে জিপিএ ৩.৫০ (ক্ষুদ্র নৃগোষ্ঠী ও পার্বত্য জেলার অ-ক্ষুদ্র নৃগোষ্ঠীর ক্ষেত্রে মোট জিপিএ ৮.০০, কোনো একক পরীক্ষায় ৩.০০-এর কম নয়); ১ জুলাই ২০২৬ তারিখে বয়স সর্বোচ্চ ২০ বছর। প্রবেশপত্র ডাউনলোড ১২-১৫ জানুয়ারি ২০২৭। এটি DGME-এর MBBS/BDS পরীক্ষা থেকে আলাদা ভর্তি প্রক্রিয়া।',
+      sourceUrl: 'https://afmc.edu.bd/upload/FileUpload/1795701753.pdf',
+      examNote: '২৬ নভেম্বর ২০২৬ আর্মড ফোর্সেস মেডিকেল কলেজের বিজ্ঞপ্তি: AFMC-এর ২৯তম ব্যাচ, পাঁচটি আর্মি মেডিকেল কলেজের ১৩তম ব্যাচ ও নেভি মেডিকেল কলেজ, চট্টগ্রামের ২য় ব্যাচে অভিন্ন প্রক্রিয়ায় ক্যাডেট হিসেবে ভর্তি। যোগ্যতা: HSC ২০২৫/২০২৬ ও SSC ২০২৩ সালের আগে নয়; SSC ও HSC উভয়ে বিজ্ঞান বিভাগ (HSC-তে জীববিজ্ঞান, পদার্থ ও রসায়ন আবশ্যিক), মোট জিপিএ কমপক্ষে ৮.৫০ এবং HSC-তে জীববিজ্ঞানে কমপক্ষে জিপিএ ৩.৫০ (ক্ষুদ্র নৃগোষ্ঠী ও পার্বত্য জেলার অ-ক্ষুদ্র নৃগোষ্ঠীর ক্ষেত্রে মোট জিপিএ ৮.০০, কোনো একক পরীক্ষায় ৩.০০-এর কম নয়); ১ জুলাই ২০২৬ তারিখে বয়স সর্বোচ্চ ২০ বছর। প্রবেশপত্র ডাউনলোড ১২-১৫ জানুয়ারি ২০২৭। HSC ২০২৫-এ উত্তীর্ণদের মোট নম্বর থেকে ৩ এবং ২০২৫-২৬ শিক্ষাবর্ষে সরকারি মেডিকেল/ডেন্টালে ভর্তি হওয়াদের ৫ নম্বর কাটা হবে। এটি DGME-এর MBBS/BDS পরীক্ষা থেকে আলাদা ভর্তি প্রক্রিয়া।',
       units: [
-        { id: 'mbbs', code: 'MBBS', name: 'এমবিবিএস ভর্তি পরীক্ষা (AFMC, আর্মি ও নেভি মেডিকেল)', sub: 'AFMC (ঢাকা), ৫টি আর্মি মেডিকেল কলেজ ও নেভি মেডিকেল কলেজ, চট্টগ্রাম', date: '2027-01-15T10:00:00', fee: '৳১,০০০ (শুধু প্রিপেইড টেলিটক, আবেদনের ২৪ ঘণ্টার মধ্যে)', time: 'সকাল ১০:০০টা - ১১:১৫টা', method: '১০০ নম্বরের MCQ (১ ঘণ্টা ১৫ মিনিট: জীববিজ্ঞান, রসায়ন, পদার্থ, ইংরেজি ও সাধারণ জ্ঞান); চূড়ান্ত মেধাতালিকা SSC ও HSC জিপিএসহ মোট ২০০ নম্বরে' }
+        { id: 'mbbs', code: 'MBBS', name: 'এমবিবিএস ভর্তি পরীক্ষা (AFMC, আর্মি ও নেভি মেডিকেল)', sub: 'AFMC (ঢাকা), ৫টি আর্মি মেডিকেল কলেজ ও নেভি মেডিকেল কলেজ, চট্টগ্রাম', date: '2027-01-15T10:00:00', fee: '৳১,০০০ (শুধু প্রিপেইড টেলিটক, আবেদনের ২৪ ঘণ্টার মধ্যে)', time: 'সকাল ১০:০০টা - ১১:১৫টা', method: '১০০ নম্বরের MCQ (১ ঘণ্টা ১৫ মিনিট: জীববিজ্ঞান ৩০, রসায়ন ২৫, পদার্থ ১৫, ইংরেজি ১৫, সাধারণ জ্ঞান/পেশাগত প্রবণতা/মানবিক গুণাবলি ১৫; প্রতি ভুল উত্তরে ০.২৫ কাটা, পাস নম্বর ৪০); মেধাতালিকা মোট ২০০ নম্বরে (MCQ ১০০ + HSC জিপিএ ৬০ + SSC জিপিএ ৪০)' }
       ]
     }
   };
 
-  const APP_VERSION = 'v16';
+  const APP_VERSION = 'v18';
   if (safeGetStorage('vc_appVersion') !== APP_VERSION) {
     safeClearPrefix('vc_');
     safeSetStorage('vc_appVersion', APP_VERSION);
@@ -1959,9 +2063,21 @@
     }
   });
 
+  function getUniShortName(key, uni) {
+    if (key === 'MED') return 'MED';
+    const match = String(uni.name || '').match(/\(([^)]+)\)\s*$/);
+    return match ? match[1].trim() : key;
+  }
+
+  function getUniFullName(uni) {
+    return String(uni.name || '').replace(/\s*\([^)]+\)\s*$/, '').trim();
+  }
+
   function populateUniSelect() {
     const uni = UNIVERSITIES[currentUni];
-    document.getElementById('uniTriggerText').textContent = uni.name;
+    document.getElementById('uniTriggerFull').textContent = uni.name;
+    document.getElementById('uniTriggerShort').textContent = getUniShortName(currentUni, uni);
+    document.getElementById('uniTriggerTiny').textContent = getUniFullName(uni);
     renderDropdownOptions(searchInput.value);
 
     const logo = document.getElementById('uniLogo');
@@ -2124,8 +2240,17 @@
     return items;
   }
 
+  function updateAppListBadge(now) {
+    const badge = document.getElementById('appListCountBadge');
+    if (!badge) return;
+    const count = getAppListItems(now || new Date()).filter(it => it.state === 'live' || it.state === 'fee').length;
+    badge.textContent = String(count);
+    badge.hidden = count === 0;
+  }
+
   function renderAppList() {
     const now = new Date();
+    updateAppListBadge(now);
     const items = getAppListItems(now);
     const groups = [
       { states: ['live', 'fee'], label: 'চলমান আবেদন' },
@@ -2156,7 +2281,7 @@
         html += `
         <div class="app-list-row ${it.state === 'closed' ? 'expired' : ''} ${it.key === currentUni ? 'current' : ''}" data-app-key="${it.key}">
           <div class="app-list-main">
-            <div class="app-list-name">${uni.name}</div>
+            <div class="app-list-name"><span class="app-list-short">${getUniShortName(it.key, uni)}</span><span class="app-list-full">${getUniFullName(uni)}</span></div>
             <div class="app-list-dates">${datesText}</div>
             ${countHtml}
           </div>
@@ -2541,6 +2666,7 @@
       saveState();
     }
     renderDeadlineBar();
+    updateAppListBadge();
     updateAppListCountdowns();
     renderHero(force !== false);
     if (modalBackdrop.classList.contains('open')) {
@@ -2578,12 +2704,15 @@
         uni: currentUni,
         path: location.pathname + location.hash,
         ua: navigator.userAgent || '',
-        screen: (window.innerWidth || 0) + 'x' + (window.innerHeight || 0)
+        screen: (window.innerWidth || 0) + 'x' + (window.innerHeight || 0),
+        referrer: document.referrer || '',
+        tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || '')
       };
       fetch('/api/track', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        keepalive: true
       }).catch(function () {});
     } catch (e) {}
   }

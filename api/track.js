@@ -11,6 +11,19 @@ function extractClientIp(req) {
   return req.socket?.remoteAddress || 'Unknown';
 }
 
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function shortText(value, max = 180) {
+  const text = String(value || '').trim();
+  return text.length > max ? `${text.slice(0, max - 1)}…` : text;
+}
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -27,6 +40,9 @@ export default async function handler(req, res) {
     const uni = body.uni || 'DU';
     const pathUrl = body.path || '/';
     const ua = body.ua || req.headers['user-agent'] || 'Unknown';
+    const screen = body.screen || '';
+    const tz = body.tz || '';
+    const referrer = body.referrer || '';
     const city = req.headers['x-vercel-ip-city'] ? decodeURIComponent(req.headers['x-vercel-ip-city']) : '';
     const country = req.headers['x-vercel-ip-country'] || '';
     const locationText = [city, country].filter(Boolean).join(', ');
@@ -40,12 +56,15 @@ export default async function handler(req, res) {
     const message = [
       `🔔 <b>নতুন ভিজিটর এলার্ট (BD Admission)</b>`,
       ``,
-      `🌍 <b>আইপি এড্রেস:</b> <code>${ip}</code>${locationText ? ` (${locationText})` : ''}`,
-      `${platformIcon} <b>প্ল্যাটফর্ম:</b> ${source}`,
-      `🎓 <b>ইউনিভার্সিটি:</b> ${uni} (<code>${pathUrl}</code>)`,
-      `🕒 <b>সময়:</b> ${formattedTime}`,
-      `📊 <b>আজকের ভিজিট:</b> মোট ${stats.totalVisits} বার (ইউনিক আইপি: ${stats.uniqueIpCount} টি)`
-    ].join('\n');
+      `🌍 <b>আইপি এড্রেস:</b> <code>${escapeHtml(ip)}</code>${locationText ? ` (${escapeHtml(locationText)})` : ''}`,
+      `${platformIcon} <b>প্ল্যাটফর্ম:</b> ${escapeHtml(source)}`,
+      `🎓 <b>ইউনিভার্সিটি:</b> ${escapeHtml(uni)} (<code>${escapeHtml(pathUrl)}</code>)`,
+      `🕒 <b>সময়:</b> ${escapeHtml(formattedTime)}`,
+      `📊 <b>আজকের ভিজিট:</b> মোট ${stats.totalVisits} বার (ইউনিক আইপি: ${stats.uniqueIpCount} টি)`,
+      screen ? `📐 <b>স্ক্রিন:</b> ${escapeHtml(screen)}${tz ? ` (${escapeHtml(tz)})` : ''}` : '',
+      referrer ? `↩️ <b>রেফারার:</b> ${escapeHtml(shortText(referrer, 160))}` : '',
+      `🧭 <b>ডিভাইস:</b> ${escapeHtml(shortText(ua, 180))}`
+    ].filter(Boolean).join('\n');
 
     const tgResult = await sendTelegramAlert(message);
 
@@ -54,7 +73,8 @@ export default async function handler(req, res) {
       ip,
       dateKey,
       stats,
-      telegramSent: tgResult.ok
+      telegramSent: tgResult.ok,
+      telegramReason: tgResult.reason || ''
     });
   } catch (err) {
     return res.status(200).json({

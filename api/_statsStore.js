@@ -23,19 +23,35 @@ export function getBdDateInfo(now = new Date()) {
   return { dateKey, formattedTime, bdDate };
 }
 
+function firstEnv(names) {
+  for (const name of names) {
+    const value = process.env[name];
+    if (value && String(value).trim()) return String(value).trim();
+  }
+  return '';
+}
+
 export function getTelegramConfig() {
-  const botToken =
-    process.env.TELEGRAM_BOT_TOKEN ||
-    process.env.BOT_TOKEN ||
-    process.env.VITE_TG_TOKEN ||
-    '';
-  const rawUsers =
-    process.env.AUTHORIZED_USER_ID ||
-    process.env.TELEGRAM_CHAT_ID ||
-    process.env.VITE_TG_CHAT_ID ||
-    '';
+  const botToken = firstEnv([
+    'TELEGRAM_BOT_TOKEN',
+    'BOT_TOKEN',
+    'TG_BOT_TOKEN',
+    'TELEGRAM_TOKEN',
+    'VITE_TG_TOKEN'
+  ]);
+  const rawUsers = firstEnv([
+    'TELEGRAM_CHAT_ID',
+    'TELEGRAM_CHAT_IDS',
+    'AUTHORIZED_USER_ID',
+    'AUTHORIZED_USER_IDS',
+    'TG_CHAT_ID',
+    'TG_CHAT_IDS',
+    'CHAT_ID',
+    'CHAT_IDS',
+    'VITE_TG_CHAT_ID'
+  ]);
   const chatIds = rawUsers
-    .split(',')
+    .split(/[\s,;]+/)
     .map((s) => s.trim())
     .filter(Boolean);
   return { botToken, chatIds };
@@ -43,13 +59,23 @@ export function getTelegramConfig() {
 
 export async function sendTelegramAlert(text) {
   const { botToken, chatIds } = getTelegramConfig();
-  if (!botToken || chatIds.length === 0) {
-    return { ok: false, reason: 'Missing TELEGRAM_BOT_TOKEN or AUTHORIZED_USER_ID in .env' };
+  if (!botToken && chatIds.length === 0) {
+    return { ok: false, sentCount: 0, failedCount: 0, reason: 'Missing Telegram bot token and chat id env vars' };
   }
+  if (!botToken) {
+    return { ok: false, sentCount: 0, failedCount: 0, reason: 'Missing Telegram bot token env var' };
+  }
+  if (chatIds.length === 0) {
+    return { ok: false, sentCount: 0, failedCount: 0, reason: 'Missing Telegram chat id env var' };
+  }
+
   const cleanToken = botToken.startsWith('bot') ? botToken.slice(3) : botToken;
   const url = `https://api.telegram.org/bot${cleanToken}/sendMessage`;
 
-  const results = [];
+  let sentCount = 0;
+  let failedCount = 0;
+  let firstError = '';
+
   for (const chatId of chatIds) {
     try {
       const resp = await fetch(url, {
@@ -62,13 +88,25 @@ export async function sendTelegramAlert(text) {
           disable_web_page_preview: true
         })
       });
-      const data = await resp.json();
-      results.push({ chatId, ok: resp.ok, data });
+      const data = await resp.json().catch(() => ({}));
+      if (resp.ok && data.ok !== false) {
+        sentCount += 1;
+      } else {
+        failedCount += 1;
+        if (!firstError) firstError = data.description || `Telegram HTTP ${resp.status}`;
+      }
     } catch (err) {
-      results.push({ chatId, ok: false, error: String(err) });
+      failedCount += 1;
+      if (!firstError) firstError = String(err);
     }
   }
-  return { ok: true, results };
+
+  return {
+    ok: sentCount > 0,
+    sentCount,
+    failedCount,
+    reason: sentCount > 0 ? '' : firstError
+  };
 }
 
 function readLocalStore() {
