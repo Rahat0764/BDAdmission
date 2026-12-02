@@ -599,12 +599,18 @@
     line-height: 1.4;
     padding: 5px 8px;
     border-radius: 10px;
-    background: var(--accent-glow);
-    border: 1px solid var(--accent-blue-light);
-    color: var(--accent-blue-light);
+    background: rgba(148, 163, 184, 0.14);
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    color: #cbd5e1;
     text-align: center;
     max-width: 100%;
   }
+  .app-list-count.live { background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.55); color: #34d399; }
+  .app-list-count.fee { background: rgba(245, 158, 11, 0.16); border-color: rgba(251, 191, 36, 0.55); color: #fbbf24; }
+  .app-list-count.upcoming { background: rgba(59, 130, 246, 0.16); border-color: rgba(96, 165, 250, 0.55); color: #60a5fa; }
+  .app-list-count.closed { background: rgba(239, 68, 68, 0.12); border-color: rgba(248, 113, 113, 0.45); color: #f87171; }
+  .app-list-count-label { display: block; font-size: 10px; font-weight: 700; opacity: .9; }
+  .app-list-count-value { display: block; white-space: nowrap; }
   .app-list-side {
     display: flex;
     flex-direction: column;
@@ -1985,7 +1991,7 @@
     }
   };
 
-  const APP_VERSION = 'v24';
+  const APP_VERSION = 'v25';
   if (safeGetStorage('vc_appVersion') !== APP_VERSION) {
     safeClearPrefix('vc_');
     safeSetStorage('vc_appVersion', APP_VERSION);
@@ -2472,13 +2478,13 @@
         const unitName = it.unit ? ` · <span class="app-list-unit">${it.unit.name}</span>` : '';
         let countHtml = '';
         if (it.state === 'live' && it.win.to) {
-          countHtml = `<div class="app-list-count">শেষ হতে বাকি: <span data-cd-target="${it.win.to}" data-cd-prefix="">${fmtCountdownBn(it.win.to, now)}</span></div>`;
+          countHtml = `<div class="app-list-count ${it.state}"><span class="app-list-count-label">শেষ হতে বাকি</span><span class="app-list-count-value" data-cd-target="${it.win.to}" data-cd-prefix="">${fmtCountdownBn(it.win.to, now)}</span></div>`;
         } else if (it.state === 'live') {
-          countHtml = `<div class="app-list-count">শুরু হয়েছে: ${fmtFullDate(it.win.from)}, ${fmtTimeBn(it.win.from)}</div>`;
+          countHtml = `<div class="app-list-count ${it.state}"><span class="app-list-count-label">শুরু হয়েছে</span><span class="app-list-count-value">${fmtFullDate(it.win.from)}, ${fmtTimeBn(it.win.from)}</span></div>`;
         } else if (it.state === 'upcoming') {
-          countHtml = `<div class="app-list-count">শুরু হতে বাকি: <span data-cd-target="${it.win.from}" data-cd-prefix="">${fmtCountdownBn(it.win.from, now)}</span></div>`;
+          countHtml = `<div class="app-list-count ${it.state}"><span class="app-list-count-label">শুরু হতে বাকি</span><span class="app-list-count-value" data-cd-target="${it.win.from}" data-cd-prefix="">${fmtCountdownBn(it.win.from, now)}</span></div>`;
         } else if (it.state === 'closed') {
-          countHtml = `<div class="app-list-count">শেষ হয়েছে: ${fmtFullDate(it.win.to || it.win.from)}</div>`;
+          countHtml = `<div class="app-list-count ${it.state}"><span class="app-list-count-label">শেষ হয়েছে</span><span class="app-list-count-value">${fmtFullDate(it.win.to || it.win.from)}</span></div>`;
         }
         const showLink = it.win.url && (it.state === 'live' || it.state === 'upcoming');
         const linkHtml = showLink
@@ -2527,9 +2533,9 @@
         let countHtml = '';
         if (it.state === 'live' || it.state === 'fee' || it.state === 'upcoming') {
           const startText = it.state === 'upcoming' ? `শুরু: ${fmtFullDate(uni.applyFrom)}, ${fmtTimeBn(uni.applyFrom)} · ` : '';
-          countHtml = `<div class="app-list-count">${it.prefix}: <span data-cd-target="${it.target}" data-cd-prefix="">${fmtCountdownBn(it.target, now)}</span></div>`;
+          countHtml = `<div class="app-list-count ${it.state}"><span class="app-list-count-label">${it.prefix}</span><span class="app-list-count-value" data-cd-target="${it.target}" data-cd-prefix="">${fmtCountdownBn(it.target, now)}</span></div>`;
         } else if (it.state === 'closed') {
-          countHtml = `<div class="app-list-count">শেষ হয়েছে: ${fmtFullDate(uni.applyTo)}, ${fmtTimeBn(uni.applyTo)}</div>`;
+          countHtml = `<div class="app-list-count ${it.state}"><span class="app-list-count-label">শেষ হয়েছে</span><span class="app-list-count-value">${fmtFullDate(uni.applyTo)}, ${fmtTimeBn(uni.applyTo)}</span></div>`;
         }
         const showLink = uni.applyUrl && (it.state === 'live' || it.state === 'fee' || it.state === 'upcoming');
         const linkHtml = showLink
