@@ -6,6 +6,7 @@
 
 [![Website](https://img.shields.io/badge/Website-Live_Link-success?style=for-the-badge&logo=vercel)](https://bd-admission.vercel.app/)
 [![Downloads](https://img.shields.io/github/downloads/Rahat0764/BDAdmission/total?style=for-the-badge&logo=android&color=blue)](https://github.com/Rahat0764/BDAdmission/releases)
+[![New App Downloads](https://img.shields.io/github/downloads/Rahat0764/BDAdmissionApp/total?style=for-the-badge&logo=android&color=brightgreen&label=New%20App%20Downloads)](https://github.com/Rahat0764/BDAdmissionApp/releases)
 [![Latest Release](https://img.shields.io/github/v/release/Rahat0764/BDAdmission?style=for-the-badge&color=orange)](https://github.com/Rahat0764/BDAdmission/releases)
 [![License](https://img.shields.io/github/license/Rahat0764/BDAdmission?style=for-the-badge)](LICENSE)
 [![Developer](https://img.shields.io/badge/Developer-Rahat_Ahmed-blue?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/RahatAhmedX)
