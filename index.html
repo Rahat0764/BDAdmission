@@ -613,6 +613,9 @@
   .app-list-badge.waiting { background: rgba(148, 163, 184, 0.16); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.4); }
   .app-list-badge.closed { background: rgba(239, 68, 68, 0.14); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.38); }
   .app-list-link { flex-shrink: 0; }
+  .list-tabs { display: flex; gap: 8px; padding: 12px 16px 4px; }
+  .list-tab { flex: 1; padding: 9px 10px; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-secondary); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .list-tab.active { background: var(--accent-blue); border-color: var(--accent-blue); color: #fff; }
 
   @media (max-width: 560px) {
     .dropdown-trigger { padding: 8px 34px 8px 12px; }
@@ -1377,7 +1380,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
       </button>
 
-      <button type="button" class="info-trigger-btn" id="appListBtn" title="সকল আবেদনের তালিকা" aria-label="আবেদনের তালিকা">
+      <button type="button" class="info-trigger-btn" id="appListBtn" title="আবেদন ও অ্যাডমিট কার্ডের তালিকা" aria-label="আবেদন ও অ্যাডমিট কার্ডের তালিকা">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
         <span class="app-list-count-badge" id="appListCountBadge" hidden>0</span>
       </button>
@@ -1421,13 +1424,17 @@
     <div class="modal-header">
       <div class="modal-header-left">
         <div>
-          <div class="modal-uni-title">আবেদনের তালিকা</div>
-          <div class="modal-unit-subtitle">চলমান ও আসন্ন আবেদন, তারিখ ও সময়সহ</div>
+          <div class="modal-uni-title" id="appListTitle">আবেদনের তালিকা</div>
+          <div class="modal-unit-subtitle" id="appListSub">চলমান ও আসন্ন আবেদন, তারিখ ও সময়সহ</div>
         </div>
       </div>
       <button type="button" class="modal-close-btn" id="appListCloseBtn" aria-label="বন্ধ করুন">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </button>
+    </div>
+    <div class="list-tabs">
+      <button type="button" class="list-tab active" data-list-tab="apply">আবেদন</button>
+      <button type="button" class="list-tab" data-list-tab="admit">অ্যাডমিট কার্ড</button>
     </div>
     <div class="modal-body" id="appListBody"></div>
   </div>
@@ -1498,11 +1505,11 @@
       classStart: '2027-03-28',
       examNote: 'ভর্তি পরীক্ষা মোট ১২০ নম্বরে মূল্যায়ন করা হবে (পরীক্ষা ১০০ + SSC ও HSC জিপিএ ২০)। বিজ্ঞান, কলা ও ব্যবসায় শিক্ষা ইউনিটের পরীক্ষা ঢাকাসহ ৮টি বিভাগীয় শহরে অনুষ্ঠিত হবে। নোট: ১৮ নভেম্বরের হাইকোর্টের স্থগিতাদেশ ২৩ নভেম্বর আপিল বিভাগ স্থগিত করেছেন, পূর্বঘোষিত সূচিতেই (৫ ডিসেম্বর IBA দিয়ে শুরু) পরীক্ষা নিতে আর আইনি বাধা নেই।',
       units: [
-        { id: 'iba', code: 'IBA', name: 'IBA Unit', sub: 'ব্যবসায় প্রশাসন ইনস্টিটিউট', date: '2026-12-05T10:00:00', fee: '৳১,৫০০', time: 'সকাল ১০:০০টা - দুপুর ১২:০০টা', method: '৭০ নম্বর MCQ (৯০ মিনিট) + ৩০ নম্বর বর্ণনামূলক (৩০ মিনিট); কেন্দ্র: শুধু ঢাকা' },
-        { id: 'a', code: 'A', name: 'A Unit (বিজ্ঞান)', sub: 'বিজ্ঞান, জীববিজ্ঞান, ফার্মেসি, আর্থ অ্যান্ড এনভায়রনমেন্টাল সায়েন্সেস ও ইঞ্জিনিয়ারিং অনুষদ', date: '2026-12-12T11:00:00', fee: '৳১,২০০', time: 'সকাল ১১:০০টা - দুপুর ১২:৩০টা', method: '৬০ নম্বর MCQ (৪৫ মিনিট) + ৪০ নম্বর লিখিত (৪৫ মিনিট); কেন্দ্র: ৮টি বিভাগীয় শহর' },
-        { id: 'b', code: 'B', name: 'B Unit (কলা, আইন ও সামাজিক বিজ্ঞান)', sub: 'কলা, আইন ও সামাজিক বিজ্ঞান অনুষদ', date: '2026-12-19T11:00:00', fee: '৳১,২০০', time: 'সকাল ১১:০০টা - দুপুর ১২:৩০টা', method: '৬০ নম্বর MCQ (৪৫ মিনিট) + ৪০ নম্বর লিখিত (৪৫ মিনিট); কেন্দ্র: ৮টি বিভাগীয় শহর' },
-        { id: 'cha', code: 'CHA', name: 'CHA Unit (চারুকলা)', sub: 'চারুকলা অনুষদ', date: '2026-12-22T11:00:00', fee: '৳১,৪০০', time: 'সকাল ১১:০০টা - দুপুর ১২:৩০টা', method: '৪০ নম্বর সাধারণ জ্ঞান MCQ (৩০ মিনিট) + ৬০ নম্বর অঙ্কন (৬০ মিনিট); কেন্দ্র: শুধু ঢাকা' },
-        { id: 'c', code: 'C', name: 'C Unit (ব্যবসায় শিক্ষা)', sub: 'বিজনেস স্টাডিজ অনুষদ', date: '2026-12-26T11:00:00', fee: '৳১,২০০', time: 'সকাল ১১:০০টা - দুপুর ১২:৩০টা', method: '৬০ নম্বর MCQ (৪৫ মিনিট) + ৪০ নম্বর লিখিত (৪৫ মিনিট); কেন্দ্র: ৮টি বিভাগীয় শহর' }
+        { id: 'iba', code: 'IBA', name: 'IBA Unit', sub: 'ব্যবসায় প্রশাসন ইনস্টিটিউট', date: '2026-12-05T10:00:00', admitFrom: '2026-12-02T15:00:00', admitTo: '2026-12-05T09:00:00', fee: '৳১,৫০০', time: 'সকাল ১০:০০টা - দুপুর ১২:০০টা', method: '৭০ নম্বর MCQ (৯০ মিনিট) + ৩০ নম্বর বর্ণনামূলক (৩০ মিনিট); কেন্দ্র: শুধু ঢাকা' },
+        { id: 'a', code: 'A', name: 'A Unit (বিজ্ঞান)', sub: 'বিজ্ঞান, জীববিজ্ঞান, ফার্মেসি, আর্থ অ্যান্ড এনভায়রনমেন্টাল সায়েন্সেস ও ইঞ্জিনিয়ারিং অনুষদ', date: '2026-12-12T11:00:00', admitFrom: '2026-12-02T15:00:00', admitTo: '2026-12-12T10:00:00', fee: '৳১,২০০', time: 'সকাল ১১:০০টা - দুপুর ১২:৩০টা', method: '৬০ নম্বর MCQ (৪৫ মিনিট) + ৪০ নম্বর লিখিত (৪৫ মিনিট); কেন্দ্র: ৮টি বিভাগীয় শহর' },
+        { id: 'b', code: 'B', name: 'B Unit (কলা, আইন ও সামাজিক বিজ্ঞান)', sub: 'কলা, আইন ও সামাজিক বিজ্ঞান অনুষদ', date: '2026-12-19T11:00:00', admitFrom: '2026-12-07T15:00:00', admitTo: '2026-12-19T10:00:00', fee: '৳১,২০০', time: 'সকাল ১১:০০টা - দুপুর ১২:৩০টা', method: '৬০ নম্বর MCQ (৪৫ মিনিট) + ৪০ নম্বর লিখিত (৪৫ মিনিট); কেন্দ্র: ৮টি বিভাগীয় শহর' },
+        { id: 'cha', code: 'CHA', name: 'CHA Unit (চারুকলা)', sub: 'চারুকলা অনুষদ', date: '2026-12-22T11:00:00', admitFrom: '2026-12-07T15:00:00', admitTo: '2026-12-22T10:00:00', fee: '৳১,৪০০', time: 'সকাল ১১:০০টা - দুপুর ১২:৩০টা', method: '৪০ নম্বর সাধারণ জ্ঞান MCQ (৩০ মিনিট) + ৬০ নম্বর অঙ্কন (৬০ মিনিট); কেন্দ্র: শুধু ঢাকা' },
+        { id: 'c', code: 'C', name: 'C Unit (ব্যবসায় শিক্ষা)', sub: 'বিজনেস স্টাডিজ অনুষদ', date: '2026-12-26T11:00:00', admitFrom: '2026-12-07T15:00:00', admitTo: '2026-12-26T10:00:00', fee: '৳১,২০০', time: 'সকাল ১১:০০টা - দুপুর ১২:৩০টা', method: '৬০ নম্বর MCQ (৪৫ মিনিট) + ৪০ নম্বর লিখিত (৪৫ মিনিট); কেন্দ্র: ৮টি বিভাগীয় শহর' }
       ]
     },
     RU: {
@@ -1668,6 +1675,8 @@
       applyFrom: '2026-11-22T10:00:00',
       applyTo: '2026-12-15T23:59:00',
       applyWindowText: '২২ নভেম্বর ২০২৬ (সকাল ১০:০০টা) থেকে ১৫ ডিসেম্বর ২০২৬ (রাত ১১:৫৯টা)',
+      admitFrom: '2026-12-25T00:00:00',
+      admitCardText: '২৫ ডিসেম্বর ২০২৬ থেকে',
       applyUrl: 'https://admission.juniv.edu/',
       sourceUrl: 'https://www.tbsnews.net/bangladesh/education/ju-admission-applications-2026-27-session-open-22-november-tests-january',
       examNote: '১৬ নভেম্বর ২০২৬ প্রকাশিত ভর্তি বিজ্ঞপ্তি (২০২৬-২৭ শিক্ষাবর্ষ): সাতটি ইউনিটের অধীনে ৩৭টি বিভাগ ও ইনস্টিটিউটে মোট ১,৮৪৮টি আসন (ছাত্র ৯২৪ + ছাত্রী ৯২৪)। সব ইউনিটে জিপিএ শর্ত শিথিল করা হয়েছে এবং দ্বিতীয়বার পরীক্ষার সুযোগ থাকছে। যোগ্যতা: SSC ২০২৩/২০২৪ ও HSC ২০২৫/২০২৬। প্রবেশপত্র ডাউনলোড ২৫ ডিসেম্বর ২০২৬ থেকে। ইউনিটভিত্তিক চূড়ান্ত তারিখ, সময়সূচি ও সিটপ্ল্যান পরে admission.juniv.edu-তে প্রকাশ করা হবে; পরীক্ষা শেষের সর্বোচ্চ ৭ দিনের মধ্যে ইউনিটভিত্তিক ফল প্রকাশ করা হবে। ২৩ নভেম্বর আপিল বিভাগ হাইকোর্টের স্থগিতাদেশ স্থগিত করায় পূর্বঘোষিত সূচিতেই (১০–২১ জানুয়ারি ২০২৭) পরীক্ষা নিতে আর আইনি বাধা নেই।',
@@ -1713,6 +1722,7 @@
       applyStartText: '১ ডিসেম্বর ২০২৬',
       applyEndText: '৫ জানুয়ারি ২০২৭',
       applyWindowText: '১ ডিসেম্বর ২০২৬ থেকে ৫ জানুয়ারি ২০২৭',
+      admitFrom: '2027-01-11T00:00:00',
       admitCardText: '১১ জানুয়ারি ২০২৭ থেকে (যোগ্য তালিকা: ১০ জানুয়ারি ২০২৭)',
       applyUrl: 'https://admission.bup.edu.bd/',
       sourceUrl: 'https://www.bup.edu.bd/',
@@ -1775,6 +1785,9 @@
       applyFrom: '2026-12-01T10:00:00',
       applyTo: '2027-01-10T23:59:00',
       applyWindowText: '১ ডিসেম্বর ২০২৬ (সকাল ১০:০০টা) থেকে ১০ জানুয়ারি ২০২৭ (রাত ১১:৫৯টা)',
+      admitFrom: '2027-01-17T00:00:00',
+      admitTo: '2027-01-24T23:59:00',
+      admitCardText: '১৭–২৪ জানুয়ারি ২০২৭',
       applyUrl: 'http://but.teletalk.com.bd/',
       sourceUrl: 'https://www.prothomalo.com/education/admission/a3ujgzdwfw',
       examNote: '১৯ নভেম্বর ২০২৬ প্রকাশিত ভর্তি বিজ্ঞপ্তি: ১১টি বিভাগে মোট ৬৩০টি আসন। যোগ্যতা: SSC ও HSC (বিজ্ঞান) উভয়ে পৃথকভাবে জিপিএ কমপক্ষে ৪.০০; HSC-তে গণিত, পদার্থবিজ্ঞান, রসায়ন ও ইংরেজিতে মোট জিপিএ ১৬.৫০ (প্রতিটিতে কমপক্ষে ৩.৫০)। লিখিত পরীক্ষার যোগ্য ১৪,০০০ প্রার্থীর তালিকা প্রকাশ ১৫ জানুয়ারি ২০২৭; প্রবেশপত্র ডাউনলোড ১৭-২৪ জানুয়ারি। ফল প্রকাশের সম্ভাব্য তারিখ ১৫ ফেব্রুয়ারি। সাপ্লিমেন্টারি পরীক্ষার্থীদেরও আবেদনের সুযোগ থাকছে।',
@@ -1814,6 +1827,8 @@
       applyFrom: '2026-12-05T00:00:00',
       applyTo: '2026-12-31T23:59:00',
       applyWindowText: '৫ ডিসেম্বর ২০২৬ থেকে ৩১ ডিসেম্বর ২০২৬ (রাত ১১:৫৯টা)',
+      admitFrom: '2027-01-17T00:00:00',
+      admitTo: '2027-01-28T23:59:00',
       admitCardText: '১৭–২৮ জানুয়ারি ২০২৭',
       applyUrl: 'https://applyonline.bmu.edu.bd/',
       sourceUrl: 'https://thedailycampus.com/admission-updates/284085',
@@ -1915,6 +1930,9 @@
       applyTo: '2026-12-03T23:59:00',
       feeTo: '2026-12-04T23:59:00',
       applyWindowText: '২৫ নভেম্বর ২০২৬ (সন্ধ্যা ৬:৩০টা) থেকে ৩ ডিসেম্বর ২০২৬ (রাত ১১:৫৯টা); ফি জমা ৪ ডিসেম্বর রাত ১১:৫৯টা পর্যন্ত',
+      admitFrom: '2026-12-14T00:00:00',
+      admitTo: '2026-12-17T23:59:00',
+      admitCardText: '১৪–১৭ ডিসেম্বর ২০২৬',
       applyUrl: 'https://dgme.teletalk.com.bd/',
       sourceUrl: 'https://www.bd-pratidin.com/campus-online/2026/11/25/1330865',
       examNote: '২৫ নভেম্বর ২০২৬ স্বাস্থ্য শিক্ষা অধিদপ্তরের বিজ্ঞপ্তি: সরকারি মেডিকেল কলেজে MBBS আসন ৫,২৭০টি। যোগ্যতা: বাংলাদেশের নাগরিক, HSC ২০২৫/২০২৬ ও SSC ২০২৩ সালের আগে নয়; SSC ও HSC উভয়ে বিজ্ঞান বিভাগ (HSC-তে জীববিজ্ঞান, পদার্থ ও রসায়ন আবশ্যিক), মোট জিপিএ কমপক্ষে ৮.৫০ এবং HSC-তে জীববিজ্ঞানে কমপক্ষে জিপিএ ৩.৫০। প্রবেশপত্র ডাউনলোড ১৪-১৭ ডিসেম্বর; হাজিরা সিট ১৫-১৭ ডিসেম্বর। ১৮ নভেম্বরের হাইকোর্টের স্থগিতাদেশ ২৩ নভেম্বর আপিল বিভাগ স্থগিত করায় পরীক্ষা পূর্বঘোষিত সূচিতেই (১৮ ডিসেম্বর) অনুষ্ঠিত হবে।',
@@ -1934,6 +1952,9 @@
       applyFrom: '2026-11-29T12:00:00',
       applyTo: '2027-01-04T23:59:00',
       applyWindowText: '২৯ নভেম্বর ২০২৬ (দুপুর ১২টা) থেকে ৪ জানুয়ারি ২০২৭ (রাত ১১:৫৯টা); ফি আবেদনের পরবর্তী ২৪ ঘণ্টার মধ্যে',
+      admitFrom: '2027-01-12T00:00:00',
+      admitTo: '2027-01-15T23:59:00',
+      admitCardText: '১২–১৫ জানুয়ারি ২০২৭',
       applyUrl: 'https://afmc.teletalk.com.bd/',
       sourceUrl: 'https://afmc.edu.bd/upload/FileUpload/1795701753.pdf',
       examNote: '২৬ নভেম্বর ২০২৬ আর্মড ফোর্সেস মেডিকেল কলেজের বিজ্ঞপ্তি: AFMC-এর ২৯তম ব্যাচ, পাঁচটি আর্মি মেডিকেল কলেজের ১৩তম ব্যাচ ও নেভি মেডিকেল কলেজ, চট্টগ্রামের ২য় ব্যাচে অভিন্ন প্রক্রিয়ায় ক্যাডেট হিসেবে ভর্তি। যোগ্যতা: HSC ২০২৫/২০২৬ ও SSC ২০২৩ সালের আগে নয়; SSC ও HSC উভয়ে বিজ্ঞান বিভাগ (HSC-তে জীববিজ্ঞান, পদার্থ ও রসায়ন আবশ্যিক), মোট জিপিএ কমপক্ষে ৮.৫০ এবং HSC-তে জীববিজ্ঞানে কমপক্ষে জিপিএ ৩.৫০ (ক্ষুদ্র নৃগোষ্ঠী ও পার্বত্য জেলার অ-ক্ষুদ্র নৃগোষ্ঠীর ক্ষেত্রে মোট জিপিএ ৮.০০, কোনো একক পরীক্ষায় ৩.০০-এর কম নয়); ১ জুলাই ২০২৬ তারিখে বয়স সর্বোচ্চ ২০ বছর। প্রবেশপত্র ডাউনলোড ১২-১৫ জানুয়ারি ২০২৭। HSC ২০২৫-এ উত্তীর্ণদের মোট নম্বর থেকে ৩ এবং ২০২৫-২৬ শিক্ষাবর্ষে সরকারি মেডিকেল/ডেন্টালে ভর্তি হওয়াদের ৫ নম্বর কাটা হবে। এটি DGME-এর MBBS/BDS পরীক্ষা থেকে আলাদা ভর্তি প্রক্রিয়া।',
@@ -1943,7 +1964,7 @@
     }
   };
 
-  const APP_VERSION = 'v22';
+  const APP_VERSION = 'v23';
   if (safeGetStorage('vc_appVersion') !== APP_VERSION) {
     safeClearPrefix('vc_');
     safeSetStorage('vc_appVersion', APP_VERSION);
@@ -2189,8 +2210,10 @@
   /* Separate Application Deadline Countdown Bar */
   function renderDeadlineBar() {
     const uni = UNIVERSITIES[currentUni];
+    const unit = uni.units.find(u => u.id === currentUnitId) || uni.units[0];
+    const admit = getAdmitWindow(uni, unit);
     const bar = document.getElementById('appDeadlineBar');
-    if (!uni.applyTo && !uni.applyFrom) {
+    if (!uni.applyTo && !uni.applyFrom && !admit.from) {
       bar.classList.remove('visible');
       bar.innerHTML = '';
       return;
@@ -2200,34 +2223,51 @@
     let label = '';
     let timerText = '';
     let dotClass = '';
-    let showApplyLink = true;
+    let actionUrl = '';
+    let actionText = '';
 
-    if (uni.applyFrom && new Date(uni.applyFrom) > now) {
-      const st = getStatus(uni.applyFrom, now);
-      dotClass = 'upcoming';
-      label = 'আবেদন শুরু:';
-      timerText = `${toBnNum(st.days)} দিন ${toBnNum(String(st.hours).padStart(2, '0'))}:${toBnNum(String(st.minutes).padStart(2, '0'))}:${toBnNum(String(st.seconds).padStart(2, '0'))}`;
-    } else if (uni.applyTo) {
-      const st = getStatus(uni.applyTo, now);
-      if (st.status === 'upcoming') {
-        dotClass = '';
-        label = 'আবেদন শেষ:';
-        timerText = `${toBnNum(st.days)} দিন ${toBnNum(String(st.hours).padStart(2, '0'))}:${toBnNum(String(st.minutes).padStart(2, '0'))}:${toBnNum(String(st.seconds).padStart(2, '0'))}`;
-      } else if (uni.feeTo && getStatus(uni.feeTo, now).status === 'upcoming') {
-        const fst = getStatus(uni.feeTo, now);
-        dotClass = '';
-        label = 'ফি জমা শেষ:';
-        timerText = `${toBnNum(fst.days)} দিন ${toBnNum(String(fst.hours).padStart(2, '0'))}:${toBnNum(String(fst.minutes).padStart(2, '0'))}:${toBnNum(String(fst.seconds).padStart(2, '0'))}`;
-      } else {
-        dotClass = 'closed';
-        label = 'আবেদনের সময় সমাপ্ত';
-        timerText = '';
-        showApplyLink = false;
-      }
+    function timerFor(target) {
+      const st = getStatus(target, now);
+      return `${toBnNum(st.days)} দিন ${toBnNum(String(st.hours).padStart(2, '0'))}:${toBnNum(String(st.minutes).padStart(2, '0'))}:${toBnNum(String(st.seconds).padStart(2, '0'))}`;
     }
 
-    const applyLinkHtml = (uni.applyUrl && showApplyLink)
-      ? `<a href="${uni.applyUrl}" target="_blank" rel="noopener noreferrer" class="deadline-apply-mini">আবেদন লিংক</a>`
+    if (uni.applyFrom && new Date(uni.applyFrom) > now) {
+      dotClass = 'upcoming';
+      label = 'আবেদন শুরু:';
+      timerText = timerFor(uni.applyFrom);
+      actionUrl = uni.applyUrl || '';
+      actionText = 'আবেদন লিংক';
+    } else if (uni.applyTo && getStatus(uni.applyTo, now).status === 'upcoming') {
+      label = 'আবেদন শেষ:';
+      timerText = timerFor(uni.applyTo);
+      actionUrl = uni.applyUrl || '';
+      actionText = 'আবেদন লিংক';
+    } else if (uni.feeTo && getStatus(uni.feeTo, now).status === 'upcoming') {
+      label = 'ফি জমা শেষ:';
+      timerText = timerFor(uni.feeTo);
+      actionUrl = uni.applyUrl || '';
+      actionText = 'আবেদন লিংক';
+    } else if (admit.from && new Date(admit.from) > now) {
+      dotClass = 'upcoming';
+      label = 'অ্যাডমিট কার্ড শুরু:';
+      timerText = timerFor(admit.from);
+      actionUrl = admit.url || '';
+      actionText = 'ডাউনলোড লিংক';
+    } else if (admit.from && (!admit.to || new Date(admit.to) > now)) {
+      label = admit.to ? 'অ্যাডমিট কার্ড শেষ:' : 'অ্যাডমিট কার্ড চলমান';
+      timerText = admit.to ? timerFor(admit.to) : '';
+      actionUrl = admit.url || '';
+      actionText = 'ডাউনলোড লিংক';
+    } else if (admit.from) {
+      dotClass = 'closed';
+      label = 'অ্যাডমিট কার্ডের সময় শেষ';
+    } else {
+      dotClass = 'closed';
+      label = 'আবেদনের সময় সমাপ্ত';
+    }
+
+    const actionHtml = actionUrl
+      ? `<a href="${actionUrl}" target="_blank" rel="noopener noreferrer" class="deadline-apply-mini">${actionText}</a>`
       : '';
 
     bar.innerHTML = `
@@ -2236,7 +2276,7 @@
         <span>${label}</span>
         ${timerText ? `<span class="deadline-timer-mono" id="headerDeadlineMono">${timerText}</span>` : ''}
       </div>
-      ${applyLinkHtml}`;
+      ${actionHtml}`;
     bar.classList.add('visible');
   }
 
@@ -2256,6 +2296,65 @@
     const st = getStatus(target, now);
     if (st.status !== 'upcoming') return '';
     return `${toBnNum(st.days)} দিন ${toBnNum(String(st.hours).padStart(2, '0'))}:${toBnNum(String(st.minutes).padStart(2, '0'))}:${toBnNum(String(st.seconds).padStart(2, '0'))}`;
+  }
+
+
+  function getAdmitWindow(uni, unit) {
+    const from = (unit && unit.admitFrom) || uni.admitFrom || '';
+    const to = (unit && unit.admitTo) || uni.admitTo || '';
+    return {
+      from,
+      to,
+      url: (unit && unit.admitUrl) || uni.admitUrl || uni.applyUrl || '',
+      text: (unit && unit.admitCardText) || uni.admitCardText || ''
+    };
+  }
+
+  function admitWindowText(win) {
+    if (win.text) return win.text;
+    if (!win.from) return 'অ্যাডমিট কার্ডের তারিখ প্রকাশিত হয়নি';
+    const start = `${fmtFullDate(win.from)}, ${fmtTimeBn(win.from)}`;
+    if (win.to) return `${start} থেকে ${fmtFullDate(win.to)}, ${fmtTimeBn(win.to)} পর্যন্ত`;
+    return `${start} থেকে`;
+  }
+
+  function getAdmitState(win, now, examDate) {
+    if (!win.from) return 'waiting';
+    if (new Date(win.from) > now) return 'upcoming';
+    if (win.to && new Date(win.to) <= now) return 'closed';
+    if (!win.to && examDate && new Date(examDate) <= now) return 'closed';
+    return 'live';
+  }
+
+  function getAdmitListItems(now) {
+    const items = [];
+    Object.keys(UNIVERSITIES).forEach(key => {
+      const uni = UNIVERSITIES[key];
+      const unitRows = uni.units.filter(u => u.admitFrom || u.admitTo);
+      if (unitRows.length) {
+        unitRows.forEach(unit => {
+          const win = getAdmitWindow(uni, unit);
+          const state = getAdmitState(win, now, unit.date);
+          const sortKey = state === 'live' ? new Date(win.to || unit.date).getTime()
+            : state === 'upcoming' ? new Date(win.from).getTime()
+            : state === 'closed' ? -new Date(win.to || unit.date).getTime()
+            : Number.MAX_SAFE_INTEGER;
+          items.push({ key, uni, unit, win, state, sortKey });
+        });
+      } else {
+        const win = getAdmitWindow(uni, null);
+        const examDate = uni.units.length ? uni.units[uni.units.length - 1].date : '';
+        const state = getAdmitState(win, now, examDate);
+        const sortKey = state === 'live' ? new Date(win.to || examDate).getTime()
+          : state === 'upcoming' ? new Date(win.from).getTime()
+          : state === 'closed' ? -new Date(win.to || examDate).getTime()
+          : (uni.applyTo ? new Date(uni.applyTo).getTime() : Number.MAX_SAFE_INTEGER);
+        items.push({ key, uni, unit: null, win, state, sortKey });
+      }
+    });
+    const groupOrder = { live: 0, upcoming: 1, waiting: 2, closed: 3 };
+    items.sort((a, b) => (groupOrder[a.state] - groupOrder[b.state]) || (a.sortKey - b.sortKey));
+    return items;
   }
 
   function getAppListItems(now) {
@@ -2294,14 +2393,98 @@
   function updateAppListBadge(now) {
     const badge = document.getElementById('appListCountBadge');
     if (!badge) return;
-    const count = getAppListItems(now || new Date()).filter(it => it.state === 'live' || it.state === 'fee').length;
+    const tNow = now || new Date();
+    const count = getAppListItems(tNow).filter(it => it.state === 'live' || it.state === 'fee').length + getAdmitListItems(tNow).filter(it => it.state === 'live').length;
     badge.textContent = String(count);
     badge.hidden = count === 0;
+  }
+
+  let appListTab = 'apply';
+
+  function renderListTabs() {
+    document.querySelectorAll('[data-list-tab]').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-list-tab') === appListTab);
+    });
+    const title = document.getElementById('appListTitle');
+    const sub = document.getElementById('appListSub');
+    if (appListTab === 'admit') {
+      title.textContent = 'অ্যাডমিট কার্ডের তালিকা';
+      sub.textContent = 'চলমান, সামনে দিবে ও প্রকাশ পায়নি';
+    } else {
+      title.textContent = 'আবেদনের তালিকা';
+      sub.textContent = 'চলমান ও আসন্ন আবেদন, তারিখ ও সময়সহ';
+    }
+  }
+
+  function bindAppListRows() {
+    appListBody.querySelectorAll('.app-list-row').forEach(row => {
+      row.addEventListener('click', (e) => {
+        if (e.target.closest('[data-app-link]')) return;
+        const picked = row.getAttribute('data-app-key');
+        const pickedUnit = row.getAttribute('data-unit-id');
+        closeAppList();
+        if (picked) {
+          currentUni = picked;
+          currentUnitId = pickedUnit || null;
+          refresh(true);
+        }
+      });
+    });
+  }
+
+  function renderAdmitList(now) {
+    const items = getAdmitListItems(now);
+    const groups = [
+      { states: ['live'], label: 'চলমান' },
+      { states: ['upcoming'], label: 'সামনে দিবে' },
+      { states: ['waiting'], label: 'প্রকাশ পায়নি' },
+      { states: ['closed'], label: 'শেষ হয়ে গেছে' }
+    ];
+    const badgeText = { live: 'চলমান', upcoming: 'সামনে দিবে', waiting: 'প্রকাশ পায়নি', closed: 'শেষ' };
+    let html = '';
+    groups.forEach(g => {
+      const rows = items.filter(it => g.states.includes(it.state));
+      if (!rows.length) return;
+      html += `<div class="app-list-group-label">${g.label}</div>`;
+      rows.forEach(it => {
+        const uni = it.uni;
+        const unitName = it.unit ? ` · ${it.unit.name}` : '';
+        let countHtml = '';
+        if (it.state === 'live' && it.win.to) {
+          countHtml = `<div class="app-list-count">শেষ হতে বাকি: <span data-cd-target="${it.win.to}" data-cd-prefix="">${fmtCountdownBn(it.win.to, now)}</span></div>`;
+        } else if (it.state === 'live') {
+          countHtml = `<div class="app-list-count">শুরু হয়েছে: ${fmtFullDate(it.win.from)}, ${fmtTimeBn(it.win.from)}</div>`;
+        } else if (it.state === 'upcoming') {
+          countHtml = `<div class="app-list-count">শুরু: ${fmtFullDate(it.win.from)}, ${fmtTimeBn(it.win.from)} · শুরু হতে বাকি: <span data-cd-target="${it.win.from}" data-cd-prefix="">${fmtCountdownBn(it.win.from, now)}</span></div>`;
+        } else if (it.state === 'closed') {
+          countHtml = `<div class="app-list-count">শেষ হয়েছে: ${fmtFullDate(it.win.to || it.win.from)}</div>`;
+        }
+        const showLink = it.win.url && (it.state === 'live' || it.state === 'upcoming');
+        const linkHtml = showLink
+          ? `<a href="${it.win.url}" target="_blank" rel="noopener noreferrer" class="deadline-apply-mini app-list-link" data-app-link="1">ডাউনলোড লিংক</a>`
+          : '';
+        const isCurrent = it.key === currentUni && (!it.unit || it.unit.id === currentUnitId);
+        html += `
+        <div class="app-list-row ${it.state === 'closed' ? 'expired' : ''} ${isCurrent ? 'current' : ''}" data-app-key="${it.key}" data-unit-id="${it.unit ? it.unit.id : ''}">
+          <div class="app-list-main">
+            <div class="app-list-name"><span class="app-list-short">${getUniShortName(it.key, uni)}</span><span class="app-list-full">${getUniFullName(uni)}${unitName}</span></div>
+            <div class="app-list-dates">${admitWindowText(it.win)}</div>
+            ${countHtml}
+          </div>
+          <span class="app-list-badge ${it.state}">${badgeText[it.state]}</span>
+          ${linkHtml}
+        </div>`;
+      });
+    });
+    appListBody.innerHTML = html;
+    bindAppListRows();
   }
 
   function renderAppList() {
     const now = new Date();
     updateAppListBadge(now);
+    renderListTabs();
+    if (appListTab === 'admit') { renderAdmitList(now); return; }
     const items = getAppListItems(now);
     const groups = [
       { states: ['live', 'fee'], label: 'চলমান আবেদন' },
@@ -2342,18 +2525,7 @@
       });
     });
     appListBody.innerHTML = html;
-    appListBody.querySelectorAll('.app-list-row').forEach(row => {
-      row.addEventListener('click', (e) => {
-        if (e.target.closest('[data-app-link]')) return;
-        const picked = row.getAttribute('data-app-key');
-        closeAppList();
-        if (picked && picked !== currentUni) {
-          currentUni = picked;
-          currentUnitId = null;
-          refresh(true);
-        }
-      });
-    });
+    bindAppListRows();
   }
 
   function updateAppListCountdowns() {
@@ -2382,6 +2554,13 @@
     appListBackdrop.classList.remove('open');
   }
 
+  document.querySelectorAll('[data-list-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      appListTab = btn.getAttribute('data-list-tab');
+      renderAppList();
+      appListBody.scrollTop = 0;
+    });
+  });
   document.getElementById('appListBtn').addEventListener('click', openAppList);
   document.getElementById('appListCloseBtn').addEventListener('click', closeAppList);
   appListBackdrop.addEventListener('click', (e) => {
@@ -2435,6 +2614,18 @@
         if (fs.status === 'upcoming') {
           return { prefix: 'ফি জমা শেষ হতে বাকি', text: `${toBnNum(fs.days)} দিন ${toBnNum(fs.hours)} ঘণ্টা ${toBnNum(fs.minutes)} মিনিট ${toBnNum(fs.seconds)} সেকেন্ড` };
         }
+      }
+      const admit = getAdmitWindow(uni, uni.units.find(u => u.id === modalUnitId) || uni.units[0]);
+      if (admit.from && new Date(admit.from) > now) {
+        const as = getStatus(admit.from, now);
+        return { prefix: 'অ্যাডমিট কার্ড শুরু হতে বাকি', text: `${toBnNum(as.days)} দিন ${toBnNum(as.hours)} ঘণ্টা ${toBnNum(as.minutes)} মিনিট ${toBnNum(as.seconds)} সেকেন্ড` };
+      }
+      if (admit.from && admit.to && getStatus(admit.to, now).status === 'upcoming') {
+        const as = getStatus(admit.to, now);
+        return { prefix: 'অ্যাডমিট কার্ড শেষ হতে বাকি', text: `${toBnNum(as.days)} দিন ${toBnNum(as.hours)} ঘণ্টা ${toBnNum(as.minutes)} মিনিট ${toBnNum(as.seconds)} সেকেন্ড` };
+      }
+      if (admit.from && !admit.to) {
+        return { prefix: 'অ্যাডমিট কার্ডের অবস্থা', text: 'ডাউনলোড চলমান' };
       }
       return { prefix: 'আবেদনের অবস্থা', text: 'আবেদনের সময় সমাপ্ত' };
     }
