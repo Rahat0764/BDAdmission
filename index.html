@@ -594,10 +594,29 @@
     margin-top: 2px;
   }
   .app-list-count {
-    font-size: 11.5px;
-    font-weight: 700;
-    line-height: 1.45;
-    margin-top: 2px;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.4;
+    padding: 5px 8px;
+    border-radius: 10px;
+    background: var(--accent-glow);
+    border: 1px solid var(--accent-blue-light);
+    color: var(--accent-blue-light);
+    text-align: center;
+    max-width: 100%;
+  }
+  .app-list-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 7px;
+    flex-shrink: 0;
+    max-width: 44%;
+  }
+  .app-list-unit {
+    color: var(--accent-blue-light);
+    font-weight: 800;
   }
   .app-list-badge {
     font-size: 10px;
@@ -638,7 +657,9 @@
       white-space: normal;
       margin-top: 2px;
     }
-    .app-list-row { align-items: flex-start; }
+    .app-list-row { align-items: center; }
+    .app-list-side { max-width: 46%; }
+    .app-list-count { font-size: 10.5px; }
     .app-list-name { display: block; }
     .app-list-short {
       display: block;
@@ -1964,7 +1985,7 @@
     }
   };
 
-  const APP_VERSION = 'v23';
+  const APP_VERSION = 'v24';
   if (safeGetStorage('vc_appVersion') !== APP_VERSION) {
     safeClearPrefix('vc_');
     safeSetStorage('vc_appVersion', APP_VERSION);
@@ -2306,7 +2327,7 @@
       from,
       to,
       url: (unit && unit.admitUrl) || uni.admitUrl || uni.applyUrl || '',
-      text: (unit && unit.admitCardText) || uni.admitCardText || ''
+      text: unit ? (unit.admitCardText || '') : (uni.admitCardText || '')
     };
   }
 
@@ -2448,14 +2469,14 @@
       html += `<div class="app-list-group-label">${g.label}</div>`;
       rows.forEach(it => {
         const uni = it.uni;
-        const unitName = it.unit ? ` · ${it.unit.name}` : '';
+        const unitName = it.unit ? ` · <span class="app-list-unit">${it.unit.name}</span>` : '';
         let countHtml = '';
         if (it.state === 'live' && it.win.to) {
           countHtml = `<div class="app-list-count">শেষ হতে বাকি: <span data-cd-target="${it.win.to}" data-cd-prefix="">${fmtCountdownBn(it.win.to, now)}</span></div>`;
         } else if (it.state === 'live') {
           countHtml = `<div class="app-list-count">শুরু হয়েছে: ${fmtFullDate(it.win.from)}, ${fmtTimeBn(it.win.from)}</div>`;
         } else if (it.state === 'upcoming') {
-          countHtml = `<div class="app-list-count">শুরু: ${fmtFullDate(it.win.from)}, ${fmtTimeBn(it.win.from)} · শুরু হতে বাকি: <span data-cd-target="${it.win.from}" data-cd-prefix="">${fmtCountdownBn(it.win.from, now)}</span></div>`;
+          countHtml = `<div class="app-list-count">শুরু হতে বাকি: <span data-cd-target="${it.win.from}" data-cd-prefix="">${fmtCountdownBn(it.win.from, now)}</span></div>`;
         } else if (it.state === 'closed') {
           countHtml = `<div class="app-list-count">শেষ হয়েছে: ${fmtFullDate(it.win.to || it.win.from)}</div>`;
         }
@@ -2469,10 +2490,12 @@
           <div class="app-list-main">
             <div class="app-list-name"><span class="app-list-short">${getUniShortName(it.key, uni)}</span><span class="app-list-full">${getUniFullName(uni)}${unitName}</span></div>
             <div class="app-list-dates">${admitWindowText(it.win)}</div>
+          </div>
+          <div class="app-list-side">
+            <span class="app-list-badge ${it.state}">${badgeText[it.state]}</span>
+            ${linkHtml}
             ${countHtml}
           </div>
-          <span class="app-list-badge ${it.state}">${badgeText[it.state]}</span>
-          ${linkHtml}
         </div>`;
       });
     });
@@ -2504,7 +2527,7 @@
         let countHtml = '';
         if (it.state === 'live' || it.state === 'fee' || it.state === 'upcoming') {
           const startText = it.state === 'upcoming' ? `শুরু: ${fmtFullDate(uni.applyFrom)}, ${fmtTimeBn(uni.applyFrom)} · ` : '';
-          countHtml = `<div class="app-list-count">${startText}${it.prefix}: <span data-cd-target="${it.target}" data-cd-prefix="">${fmtCountdownBn(it.target, now)}</span></div>`;
+          countHtml = `<div class="app-list-count">${it.prefix}: <span data-cd-target="${it.target}" data-cd-prefix="">${fmtCountdownBn(it.target, now)}</span></div>`;
         } else if (it.state === 'closed') {
           countHtml = `<div class="app-list-count">শেষ হয়েছে: ${fmtFullDate(uni.applyTo)}, ${fmtTimeBn(uni.applyTo)}</div>`;
         }
@@ -2517,10 +2540,12 @@
           <div class="app-list-main">
             <div class="app-list-name"><span class="app-list-short">${getUniShortName(it.key, uni)}</span><span class="app-list-full">${getUniFullName(uni)}</span></div>
             <div class="app-list-dates">${datesText}</div>
+          </div>
+          <div class="app-list-side">
+            <span class="app-list-badge ${it.state}">${badgeText[it.state]}</span>
+            ${linkHtml}
             ${countHtml}
           </div>
-          <span class="app-list-badge ${it.state}">${badgeText[it.state]}</span>
-          ${linkHtml}
         </div>`;
       });
     });
