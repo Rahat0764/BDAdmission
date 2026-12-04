@@ -641,7 +641,8 @@
   .list-tabs { display: flex; gap: 8px; padding: 12px 16px 4px; }
   .list-tab { flex: 1; padding: 9px 10px; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-secondary); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
   .list-tab.active { background: var(--accent-blue); border-color: var(--accent-blue); color: #fff; }
-  .member-list-bar { position: relative; z-index: 2; margin: 2px 0 14px; }
+  .member-list-bar { position: relative; z-index: 2; }
+  .member-list-bar:not(:empty) { margin-bottom: 10px; }
   .member-list-btn {
     width: 100%;
     display: flex;
@@ -1479,7 +1480,7 @@
 
     <div class="app-deadline-bar" id="appDeadlineBar"></div>
 
-    <div id="memberListBar"></div>
+    <div class="member-list-bar" id="memberListBar"></div>
 
     <div id="nextUnitContent"></div>
   </div>
@@ -2158,7 +2159,7 @@
     }
   };
 
-  const APP_VERSION = 'v30';
+  const APP_VERSION = 'v31';
   if (safeGetStorage('vc_appVersion') !== APP_VERSION) {
     safeClearPrefix('vc_');
     safeSetStorage('vc_appVersion', APP_VERSION);
