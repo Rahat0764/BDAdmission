@@ -2159,7 +2159,7 @@
     }
   };
 
-  const APP_VERSION = 'v31';
+  const APP_VERSION = 'v32';
   if (safeGetStorage('vc_appVersion') !== APP_VERSION) {
     safeClearPrefix('vc_');
     safeSetStorage('vc_appVersion', APP_VERSION);
@@ -2792,6 +2792,17 @@
     document.getElementById('memberListBtn').addEventListener('click', openMemberList);
   }
 
+  const MEMBER_LOGO_EXTENSIONS = ['png', 'jpg', 'jpeg', 'webp', 'gif'];
+
+  function handleMemberLogoError(img) {
+    const code = img.dataset.code;
+    const nextIndex = Number(img.dataset.extIndex || 0) + 1;
+    if (code && nextIndex < MEMBER_LOGO_EXTENSIONS.length) {
+      img.dataset.extIndex = String(nextIndex);
+      img.src = `assets/logo/${code}.${MEMBER_LOGO_EXTENSIONS[nextIndex]}`;
+    }
+  }
+
   function openMemberList() {
     const uni = UNIVERSITIES[currentUni];
     if (!uni.memberUniversities || !uni.memberUniversities.length) return;
@@ -2800,7 +2811,7 @@
     memberListBody.innerHTML = uni.memberUniversities.map((m, i) => `
       <div class="member-row">
         <span class="member-rank">${toBnNum(i + 1)}</span>
-        <span class="member-logo-wrap"><img class="member-logo" src="assets/logo/${String(m.code).toLowerCase()}.jpg" alt="${m.code}" onload="this.style.display='block'; this.nextElementSibling.style.display='none'"><span class="member-logo-fallback">${m.code}</span></span>
+        <span class="member-logo-wrap"><img class="member-logo" src="assets/logo/${String(m.code).toLowerCase()}.png" data-code="${String(m.code).toLowerCase()}" data-ext-index="0" alt="${m.code}" onload="this.style.display='block'; this.nextElementSibling.style.display='none'" onerror="handleMemberLogoError(this)"><span class="member-logo-fallback">${m.code}</span></span>
         <span class="member-main">
           <span class="member-name">${m.name} (${m.code})</span>
         </span>
