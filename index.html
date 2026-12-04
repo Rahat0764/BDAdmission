@@ -641,6 +641,70 @@
   .list-tabs { display: flex; gap: 8px; padding: 12px 16px 4px; }
   .list-tab { flex: 1; padding: 9px 10px; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-secondary); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
   .list-tab.active { background: var(--accent-blue); border-color: var(--accent-blue); color: #fff; }
+  .member-list-bar { position: relative; z-index: 2; margin-bottom: 12px; }
+  .member-list-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    color: #f1f5f9;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    animation: slideUp .35s ease both;
+  }
+  .member-list-btn:active { transform: scale(.99); }
+  .member-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--modal-card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 9px 11px;
+  }
+  .member-rank {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--text-muted);
+    width: 24px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .member-logo-wrap {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: rgba(148, 163, 184, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .member-logo { width: 100%; height: 100%; object-fit: contain; display: none; }
+  .member-logo-fallback {
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    font-weight: 800;
+    color: var(--accent-blue-light);
+    text-align: center;
+    line-height: 1.1;
+    padding: 2px;
+  }
+  .member-main { flex: 1; min-width: 0; }
+  .member-name { font-size: 13.5px; font-weight: 800; line-height: 1.35; }
+  .member-code { font-size: 11px; font-weight: 700; color: var(--text-muted); margin-top: 1px; }
 
   @media (max-width: 560px) {
     .dropdown-trigger { padding: 8px 34px 8px 12px; }
@@ -1415,6 +1479,8 @@
 
     <div class="app-deadline-bar" id="appDeadlineBar"></div>
 
+    <div id="memberListBar"></div>
+
     <div id="nextUnitContent"></div>
   </div>
 
@@ -1464,6 +1530,24 @@
       <button type="button" class="list-tab" data-list-tab="admit">অ্যাডমিট কার্ড</button>
     </div>
     <div class="modal-body" id="appListBody"></div>
+  </div>
+</div>
+
+<!-- Member University List Modal -->
+<div class="info-modal-backdrop" id="memberListBackdrop" role="dialog" aria-modal="true">
+  <div class="info-modal-card">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div>
+          <div class="modal-uni-title" id="memberListTitle">বিশ্ববিদ্যালয় তালিকা</div>
+          <div class="modal-unit-subtitle" id="memberListSub">এই পরীক্ষার অধীনের প্রতিষ্ঠানসমূহ</div>
+        </div>
+      </div>
+      <button type="button" class="modal-close-btn" id="memberListCloseBtn" aria-label="বন্ধ করুন">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="memberListBody"></div>
   </div>
 </div>
 
@@ -1780,7 +1864,7 @@
       units: [
         { id: 'c', code: 'C', name: 'Unit C (বিজ্ঞান)', sub: 'ম্যাথমেটিক্স অ্যান্ড ডেটা সায়েন্স, কেমিস্ট্রি অ্যান্ড ন্যানোসায়েন্স', date: '2027-02-05T10:00:00', fee: '৳১,১০০', time: 'সকাল ১০:০০টা - ১১:০০টা', method: 'MCQ পরীক্ষা (১ ঘণ্টা: গণিত ২৫, পদার্থবিজ্ঞান ২০, রসায়ন ২৫, ইংরেজি ১০); কেন্দ্র: ঢাকা' },
         { id: 'a', code: 'A', name: 'Unit A (ইঞ্জিনিয়ারিং ও ইউআরপি)', sub: 'সিভিল, সিএসই, ইইই, মেকানিক্যাল, অ্যারোনটিক্যাল, নেভাল, বায়োমেডিক্যাল, নিউক্লিয়ারসহ প্রকৌশল ও ইউআরপি প্রোগ্রাম', date: '2027-02-06T09:00:00', fee: '৳১,৩০০', time: 'সকাল ৯:০০টা - দুপুর ১২:০০টা', method: 'লিখিত পরীক্ষা (৩ ঘণ্টা: গণিত ৮০, পদার্থবিজ্ঞান ৬০, রসায়ন ৪০, ইংরেজি ২০); কেন্দ্র: ঢাকা' },
-        { id: 'd', code: 'D', name: 'Unit D (MIST-Deakin Cohort)', sub: 'সিভিল, সফটওয়্যার, ইলেকট্রিক্যাল অ্যান্ড রিনিউয়েবল এনার্জি ও মেকানিক্যাল ইঞ্জিনিয়ারিং', date: '2027-02-06T09:00:00', fee: 'বিজ্ঞপ্তি অনুযায়ী', time: 'সকাল ৯:০০টা - দুপুর ১২:০০টা', method: 'লিখিত পরীক্ষা (৩ ঘণ্টা: গণিত ৮০, পদার্থবিজ্ঞান ৬০, রসায়ন ৪০, ইংরেজি ২০); কেন্দ্র: ঢাকা' },
+        { id: 'd', code: 'D', name: 'Unit D (MIST-Deakin Cohort)', sub: 'সিভিল, সফটওয়্যার, ইলেকট্রিক্যাল অ্যান্ড রিনিউয়েবল এনার্জি ও মেকানিক্যাল ইঞ্জিনিয়ারিং', date: '2027-02-06T09:00:00', fee: '৳১,৩০০ (A+D একত্রে ৳১,৫০০; A+B+D একত্রে ৳১,৭০০)', time: 'সকাল ৯:০০টা - দুপুর ১২:০০টা', method: 'লিখিত পরীক্ষা (৩ ঘণ্টা: গণিত ৮০, পদার্থবিজ্ঞান ৬০, রসায়ন ৪০, ইংরেজি ২০); কেন্দ্র: ঢাকা' },
         { id: 'b', code: 'B', name: 'Unit B (আর্কিটেকচার)', sub: 'স্থাপত্য বিভাগ (A ইউনিটের পরীক্ষাতেও অংশ নিতে হবে)', date: '2027-02-06T14:00:00', fee: '৳১,৫০০ (A+B একত্রে)', time: 'দুপুর ২:০০টা - বিকেল ৪:০০টা', method: 'অঙ্কন ও দৃষ্টিগত/স্থানিক বুদ্ধিমত্তা পরীক্ষা (২ ঘণ্টা); কেন্দ্র: ঢাকা' }
       ]
     },
@@ -1883,6 +1967,33 @@
       applyUrl: 'https://gstadmission.ac.bd/',
       sourceUrl: 'https://dailysangram.com/bangladesh/education-campus/0TQrmBAs65RKBBuu/',
       examNote: '১ ডিসেম্বর ২০২৬ উপাচার্যদের সভার প্রাথমিক সিদ্ধান্ত অনুযায়ী গুচ্ছভুক্ত ২৪ বিশ্ববিদ্যালয়ে আবেদন ৯ থেকে ৩০ ডিসেম্বর ২০২৬; বিস্তারিত বিজ্ঞপ্তি শিগগিরই প্রকাশ করা হবে। পরীক্ষা: ১৯ মার্চ ২০২৭ B ইউনিট, ২০ মার্চ C ও D ইউনিট, ২৭ মার্চ A ইউনিট। গুচ্ছভুক্ত ২৪ বিশ্ববিদ্যালয়: ইসলামী বিশ্ববিদ্যালয়, মাওলানা ভাসানী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, পটুয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, নোয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, জাতীয় কবি কাজী নজরুল ইসলাম বিশ্ববিদ্যালয়, যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, পাবনা বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, বেগম রোকেয়া বিশ্ববিদ্যালয়, গোপালগঞ্জ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, বরিশাল বিশ্ববিদ্যালয়, রাঙ্গামাটি বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, রবীন্দ্র বিশ্ববিদ্যালয়, ইউনিভার্সিটি অব ফ্রন্টিয়ার টেকনোলজি, নেত্রকোনা বিশ্ববিদ্যালয়, জামালপুর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, চাঁদপুর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, কিশোরগঞ্জ বিশ্ববিদ্যালয়, সুনামগঞ্জ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, পিরোজপুর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, নওগাঁ বিশ্ববিদ্যালয়, বগুড়া বিশ্ববিদ্যালয়, ঠাকুরগাঁও বিশ্ববিদ্যালয়, মেহেরপুর বিশ্ববিদ্যালয় ও লক্ষ্মীপুর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়।',
+      memberListTitle: 'গুচ্ছভুক্ত বিশ্ববিদ্যালয় তালিকা',
+      memberUniversities: [
+        { code: 'IU', name: 'ইসলামী বিশ্ববিদ্যালয়' },
+        { code: 'MBSTU', name: 'মাওলানা ভাসানী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়' },
+        { code: 'PSTU', name: 'পটুয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়' },
+        { code: 'NSTU', name: 'নোয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়' },
+        { code: 'JKKNIU', name: 'জাতীয় কবি কাজী নজরুল ইসলাম বিশ্ববিদ্যালয়' },
+        { code: 'JUST', name: 'যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়' },
+        { code: 'PUST', name: 'পাবনা বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়' },
+        { code: 'BRUR', name: 'বেগম রোকেয়া বিশ্ববিদ্যালয়' },
+        { code: 'GSTU', name: 'গোপালগঞ্জ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়' },
+        { code: 'BU', name: 'বরিশাল বিশ্ববিদ্যালয়' },
+        { code: 'RMSTU', name: 'রাঙ্গামাটি বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়' },
+        { code: 'RUB', name: 'রবীন্দ্র বিশ্ববিদ্যালয়' },
+        { code: 'UFTB', name: 'ইউনিভার্সিটি অব ফ্রন্টিয়ার টেকনোলজি' },
+        { code: 'NEU', name: 'নেত্রকোনা বিশ্ববিদ্যালয়' },
+        { code: 'JSTU', name: 'জামালপুর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়' },
+        { code: 'CSTU', name: 'চাঁদপুর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়' },
+        { code: 'KGU', name: 'কিশোরগঞ্জ বিশ্ববিদ্যালয়' },
+        { code: 'SSTU', name: 'সুনামগঞ্জ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়' },
+        { code: 'PRSTU', name: 'পিরোজপুর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়' },
+        { code: 'NAU', name: 'নওগাঁ বিশ্ববিদ্যালয়' },
+        { code: 'UOB', name: 'বগুড়া বিশ্ববিদ্যালয়' },
+        { code: 'THU', name: 'ঠাকুরগাঁও বিশ্ববিদ্যালয়' },
+        { code: 'MEU', name: 'মেহেরপুর বিশ্ববিদ্যালয়' },
+        { code: 'LSTU', name: 'লক্ষ্মীপুর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়' }
+      ],
       units: [
         { id: 'b', code: 'B', name: 'B Unit (মানবিক)', sub: 'কলা, সামাজিক বিজ্ঞান ও আইন অনুষদ', date: '2027-03-19T11:00:00', fee: 'সার্কুলারে ঘোষিত হবে (গতবার ৳১,৫০০)', time: 'বেলা ১১:০০টা - ১২:০০টা', method: '১০০ নম্বরের MCQ পরীক্ষা (১ ঘণ্টা); কেন্দ্র: গুচ্ছভুক্ত বিশ্ববিদ্যালয় ক্যাম্পাস' },
         { id: 'c', code: 'C', name: 'C Unit (ব্যবসায় শিক্ষা)', sub: 'বিজনেস স্টাডিজ অনুষদ', date: '2027-03-20T11:00:00', fee: 'সার্কুলারে ঘোষিত হবে (গতবার ৳১,৫০০)', time: 'বেলা ১১:০০টা - ১২:০০টা', method: '১০০ নম্বরের MCQ পরীক্ষা (১ ঘণ্টা); কেন্দ্র: গুচ্ছভুক্ত বিশ্ববিদ্যালয় ক্যাম্পাস' },
@@ -1905,6 +2016,18 @@
       applyUrl: 'https://acas.edu.bd/',
       sourceUrl: 'https://www.mzamin.com/article/61694',
       examNote: '১৯ নভেম্বর ২০২৬ কেন্দ্রীয় ভর্তি কমিটির বিজ্ঞপ্তি (নেতৃত্বে শেরেবাংলা কৃষি বিশ্ববিদ্যালয়): ৯টি বিশ্ববিদ্যালয়ে মোট ৩,৭৯৫টি আসন। বিশ্ববিদ্যালয়গুলো: বাংলাদেশ কৃষি বিশ্ববিদ্যালয়, গাজীপুর কৃষি বিশ্ববিদ্যালয়, শেরেবাংলা কৃষি বিশ্ববিদ্যালয়, পটুয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, চট্টগ্রাম ভেটেরিনারি ও অ্যানিম্যাল সাইন্সেস বিশ্ববিদ্যালয়, সিলেট কৃষি বিশ্ববিদ্যালয়, খুলনা কৃষি বিশ্ববিদ্যালয়, হবিগঞ্জ কৃষি বিশ্ববিদ্যালয় ও কুড়িগ্রাম কৃষি বিশ্ববিদ্যালয়। যোগ্যতা: SSC ২০২২/২০২৩/২০২৪ ও HSC ২০২৫/২০২৬ (বিজ্ঞান বিভাগ), উভয় পরীক্ষায় চতুর্থ বিষয়সহ পৃথকভাবে ন্যূনতম জিপিএ ৪.০০ এবং মোট জিপিএ কমপক্ষে ৮.০০ (এবার শর্ত শিথিল করা হয়েছে)। উপাচার্যদের সভায় ২ জানুয়ারি ২০২৭ তারিখে পরীক্ষা নেওয়ার সিদ্ধান্ত বহাল রাখা হয়েছে। কেন্দ্র: ৯টি কৃষি বিশ্ববিদ্যালয় (আবেদনকারীর পছন্দক্রম অনুযায়ী)।',
+      memberListTitle: 'কৃষি গুচ্ছের বিশ্ববিদ্যালয় তালিকা',
+      memberUniversities: [
+        { code: 'BAU', name: 'বাংলাদেশ কৃষি বিশ্ববিদ্যালয়' },
+        { code: 'GAU', name: 'গাজীপুর কৃষি বিশ্ববিদ্যালয়' },
+        { code: 'SAU', name: 'শেরেবাংলা কৃষি বিশ্ববিদ্যালয়' },
+        { code: 'PSTU', name: 'পটুয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়' },
+        { code: 'CVASU', name: 'চট্টগ্রাম ভেটেরিনারি ও অ্যানিম্যাল সাইন্সেস বিশ্ববিদ্যালয়' },
+        { code: 'SYAU', name: 'সিলেট কৃষি বিশ্ববিদ্যালয়' },
+        { code: 'KAU', name: 'খুলনা কৃষি বিশ্ববিদ্যালয়' },
+        { code: 'HAU', name: 'হবিগঞ্জ কৃষি বিশ্ববিদ্যালয়' },
+        { code: 'KRAU', name: 'কুড়িগ্রাম কৃষি বিশ্ববিদ্যালয়' }
+      ],
       units: [
         { id: 'ug', code: 'UG', name: 'স্নাতক ভর্তি পরীক্ষা (৯টি কৃষি বিশ্ববিদ্যালয়)', sub: 'কৃষি, ভেটেরিনারি, ফিশারিজ ও অ্যানিম্যাল হাজবেন্ড্রি', date: '2027-01-02T11:00:00', fee: '৳১,৬০০ (+ লেনদেন ফি)', time: 'বেলা ১১:০০টা - দুপুর ১২:০০টা', method: '১০০ নম্বরের MCQ পরীক্ষা (১ ঘণ্টা: জীববিজ্ঞান ৩০ [প্রাণিবিজ্ঞান ১৫ + উদ্ভিদবিজ্ঞান ১৫], পদার্থবিজ্ঞান ২০, রসায়ন ২০, গণিত ২০, ইংরেজি ১০; প্রতি ভুল উত্তরে ০.২৫ কাটা)' }
       ]
@@ -1968,6 +2091,46 @@
       applyUrl: 'https://dgme.teletalk.com.bd/',
       sourceUrl: 'https://www.bd-pratidin.com/campus-online/2026/11/25/1330865',
       examNote: '২৫ নভেম্বর ২০২৬ স্বাস্থ্য শিক্ষা অধিদপ্তরের বিজ্ঞপ্তি: সরকারি মেডিকেল কলেজে MBBS আসন ৫,২৭০টি। যোগ্যতা: বাংলাদেশের নাগরিক, HSC ২০২৫/২০২৬ ও SSC ২০২৩ সালের আগে নয়; SSC ও HSC উভয়ে বিজ্ঞান বিভাগ (HSC-তে জীববিজ্ঞান, পদার্থ ও রসায়ন আবশ্যিক), মোট জিপিএ কমপক্ষে ৮.৫০ এবং HSC-তে জীববিজ্ঞানে কমপক্ষে জিপিএ ৩.৫০। প্রবেশপত্র ডাউনলোড ১৪-১৭ ডিসেম্বর; হাজিরা সিট ১৫-১৭ ডিসেম্বর। ১৮ নভেম্বরের হাইকোর্টের স্থগিতাদেশ ২৩ নভেম্বর আপিল বিভাগ স্থগিত করায় পরীক্ষা পূর্বঘোষিত সূচিতেই (১৮ ডিসেম্বর) অনুষ্ঠিত হবে।',
+      memberListTitle: 'সরকারি মেডিকেল কলেজ তালিকা',
+      memberUniversities: [
+        { code: 'DMC', name: 'ঢাকা মেডিকেল কলেজ' },
+        { code: 'SSMC', name: 'স্যার সলিমুল্লাহ মেডিকেল কলেজ' },
+        { code: 'ShSMC', name: 'শহীদ সোহরাওয়ার্দী মেডিকেল কলেজ' },
+        { code: 'CMC', name: 'চট্টগ্রাম মেডিকেল কলেজ' },
+        { code: 'RMC', name: 'রাজশাহী মেডিকেল কলেজ' },
+        { code: 'MMC', name: 'ময়মনসিংহ মেডিকেল কলেজ' },
+        { code: 'SOMC', name: 'সিলেট এম এ জি ওসমানী মেডিকেল কলেজ' },
+        { code: 'SBMC', name: 'শেরেবাংলা মেডিকেল কলেজ, বরিশাল' },
+        { code: 'RpMC', name: 'রংপুর মেডিকেল কলেজ' },
+        { code: 'CuMC', name: 'কুমিল্লা মেডিকেল কলেজ' },
+        { code: 'DjMC', name: 'দিনাজপুর মেডিকেল কলেজ' },
+        { code: 'FMC', name: 'ফরিদপুর মেডিকেল কলেজ' },
+        { code: 'KMC', name: 'খুলনা মেডিকেল কলেজ' },
+        { code: 'SZMC', name: 'শহীদ জিয়াউর রহমান মেডিকেল কলেজ, বগুড়া' },
+        { code: 'GGMC', name: 'গোপালগঞ্জ মেডিকেল কলেজ' },
+        { code: 'STAMC', name: 'শহীদ তাজউদ্দীন আহমদ মেডিকেল কলেজ, গাজীপুর' },
+        { code: 'CMMC', name: 'মানিকগঞ্জ মেডিকেল কলেজ' },
+        { code: 'TMC', name: 'টাঙ্গাইল মেডিকেল কলেজ' },
+        { code: 'CoxMC', name: 'কক্সবাজার মেডিকেল কলেজ' },
+        { code: 'NMC', name: 'নোয়াখালী মেডিকেল কলেজ' },
+        { code: 'PMC', name: 'পাবনা মেডিকেল কলেজ' },
+        { code: 'JMC', name: 'যশোর মেডিকেল কলেজ' },
+        { code: 'SaMC', name: 'সাতক্ষীরা মেডিকেল কলেজ' },
+        { code: 'KuMC', name: 'কুষ্টিয়া মেডিকেল কলেজ' },
+        { code: 'SSNIMC', name: 'শহীদ সৈয়দ নজরুল ইসলাম মেডিকেল কলেজ, কিশোরগঞ্জ' },
+        { code: 'JaMC', name: 'জামালপুর মেডিকেল কলেজ' },
+        { code: 'PtMC', name: 'পটুয়াখালী মেডিকেল কলেজ' },
+        { code: 'SMMC', name: 'সিরাজগঞ্জ মেডিকেল কলেজ' },
+        { code: 'MuMC', name: 'মুগদা মেডিকেল কলেজ' },
+        { code: 'RaMC', name: 'রাঙ্গামাটি মেডিকেল কলেজ' },
+        { code: 'NpMC', name: 'নীলফামারী মেডিকেল কলেজ' },
+        { code: 'SuMC', name: 'সুনামগঞ্জ মেডিকেল কলেজ' },
+        { code: 'HMC', name: 'হবিগঞ্জ মেডিকেল কলেজ' },
+        { code: 'ChMC', name: 'চাঁদপুর মেডিকেল কলেজ' },
+        { code: 'MgMC', name: 'মাগুরা মেডিকেল কলেজ' },
+        { code: 'NaMC', name: 'নওগাঁ মেডিকেল কলেজ' },
+        { code: 'NeMC', name: 'নেত্রকোনা মেডিকেল কলেজ' }
+      ],
       units: [
         { id: 'mbbs', code: 'MBBS', name: 'এমবিবিএস ও বিডিএস সমন্বিত ভর্তি পরীক্ষা', sub: 'সকল সরকারি ও বেসরকারি মেডিকেল এবং ডেন্টাল কলেজ', date: '2026-12-18T10:00:00', fee: '৳১,০০০ (শুধু প্রিপেইড টেলিটক)', time: 'সকাল ১০:০০টা - ১১:১৫টা', method: '১০০ নম্বরের MCQ (১ ঘণ্টা ১৫ মিনিট: জীববিজ্ঞান ৩০, রসায়ন ২৫, পদার্থ ২০, ইংরেজি ১৫, সাধারণ জ্ঞান ১০; প্রতি ভুলে ০.২৫ কাটা)' }
       ]
@@ -1996,7 +2159,7 @@
     }
   };
 
-  const APP_VERSION = 'v27';
+  const APP_VERSION = 'v28';
   if (safeGetStorage('vc_appVersion') !== APP_VERSION) {
     safeClearPrefix('vc_');
     safeSetStorage('vc_appVersion', APP_VERSION);
@@ -2606,6 +2769,53 @@
     if (e.key === 'Escape' && appListBackdrop.classList.contains('open')) closeAppList();
   });
 
+  /* Member University List (GST / ACAS / Medical) */
+  const memberListBackdrop = document.getElementById('memberListBackdrop');
+  const memberListBody = document.getElementById('memberListBody');
+
+  function renderMemberListBar() {
+    const uni = UNIVERSITIES[currentUni];
+    const bar = document.getElementById('memberListBar');
+    if (!bar) return;
+    if (!uni.memberUniversities || !uni.memberUniversities.length) {
+      bar.innerHTML = '';
+      return;
+    }
+    const title = uni.memberListTitle || 'বিশ্ববিদ্যালয় তালিকা';
+    bar.innerHTML = `<button type="button" class="member-list-btn" id="memberListBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>${title} (${toBnNum(uni.memberUniversities.length)})</button>`;
+    document.getElementById('memberListBtn').addEventListener('click', openMemberList);
+  }
+
+  function openMemberList() {
+    const uni = UNIVERSITIES[currentUni];
+    if (!uni.memberUniversities || !uni.memberUniversities.length) return;
+    document.getElementById('memberListTitle').textContent = uni.memberListTitle || 'বিশ্ববিদ্যালয় তালিকা';
+    document.getElementById('memberListSub').textContent = uni.name;
+    memberListBody.innerHTML = uni.memberUniversities.map((m, i) => `
+      <div class="member-row">
+        <span class="member-rank">${toBnNum(i + 1)}</span>
+        <span class="member-logo-wrap"><img class="member-logo" src="assets/logo/${String(m.code).toLowerCase()}.jpg" alt="${m.code}" onload="this.style.display='block'; this.nextElementSibling.style.display='none'"><span class="member-logo-fallback">${m.code}</span></span>
+        <span class="member-main">
+          <span class="member-name">${m.name}</span>
+          <span class="member-code" style="display:block">সংক্ষিপ্ত নাম: ${m.code}</span>
+        </span>
+      </div>`).join('');
+    memberListBody.scrollTop = 0;
+    memberListBackdrop.classList.add('open');
+  }
+
+  function closeMemberList() {
+    memberListBackdrop.classList.remove('open');
+  }
+
+  document.getElementById('memberListCloseBtn').addEventListener('click', closeMemberList);
+  memberListBackdrop.addEventListener('click', (e) => {
+    if (e.target === memberListBackdrop) closeMemberList();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && memberListBackdrop.classList.contains('open')) closeMemberList();
+  });
+
   /* Floating Info Modal (`i` icon click) */
   let modalUnitId = null;
   const modalBackdrop = document.getElementById('infoModalBackdrop');
@@ -2944,6 +3154,7 @@
       saveState();
     }
     renderDeadlineBar();
+    renderMemberListBar();
     updateAppListBadge();
     updateAppListCountdowns();
     renderHero(force !== false);
