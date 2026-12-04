@@ -685,7 +685,7 @@
     height: 40px;
     border-radius: 12px;
     border: 1px solid var(--border-color);
-    background: rgba(148, 163, 184, 0.14);
+    background: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -697,7 +697,7 @@
     font-family: 'Inter', sans-serif;
     font-size: 9px;
     font-weight: 800;
-    color: var(--accent-blue-light);
+    color: #2563eb;
     text-align: center;
     line-height: 1.1;
     padding: 2px;
@@ -2159,7 +2159,7 @@
     }
   };
 
-  const APP_VERSION = 'v32';
+  const APP_VERSION = 'v33';
   if (safeGetStorage('vc_appVersion') !== APP_VERSION) {
     safeClearPrefix('vc_');
     safeSetStorage('vc_appVersion', APP_VERSION);
