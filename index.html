@@ -1032,9 +1032,7 @@
     transition: width .25s ease, opacity .25s ease;
   }
   .unit-card.selected::before { width: 4px; opacity: 1; }
-  .unit-card.passed { opacity: 1; }
-  .unit-card.passed:not(.selected) .unit-name { color: var(--text-secondary); }
-  .unit-card.passed.selected .unit-name { color: var(--accent-blue-light); }
+  .unit-card.passed { opacity: .58; }
 
   .card-top {
     display: flex;
@@ -2174,7 +2172,7 @@
     }
   };
 
-  const APP_VERSION = 'v36';
+  const APP_VERSION = 'v37';
   if (safeGetStorage('vc_appVersion') !== APP_VERSION) {
     safeClearPrefix('vc_');
     safeSetStorage('vc_appVersion', APP_VERSION);
