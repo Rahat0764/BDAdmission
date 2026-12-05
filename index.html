@@ -1003,12 +1003,15 @@
     transition: background .25s ease, border-color .25s ease, box-shadow .3s ease, transform .25s ease;
     position: relative;
     overflow: hidden;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
   .unit-card:hover {
     background: var(--bg-card-hover);
     border-color: var(--border-highlight);
     transform: translateY(-1px);
   }
+  .unit-card:active { transform: scale(.985); }
 
   .unit-card.selected {
     border-color: var(--accent-blue-light);
@@ -1029,7 +1032,9 @@
     transition: width .25s ease, opacity .25s ease;
   }
   .unit-card.selected::before { width: 4px; opacity: 1; }
-  .unit-card.passed { opacity: .58; }
+  .unit-card.passed { opacity: 1; }
+  .unit-card.passed:not(.selected) .unit-name { color: var(--text-secondary); }
+  .unit-card.passed.selected .unit-name { color: var(--accent-blue-light); }
 
   .card-top {
     display: flex;
@@ -2169,7 +2174,7 @@
     }
   };
 
-  const APP_VERSION = 'v35';
+  const APP_VERSION = 'v36';
   if (safeGetStorage('vc_appVersion') !== APP_VERSION) {
     safeClearPrefix('vc_');
     safeSetStorage('vc_appVersion', APP_VERSION);
@@ -3065,22 +3070,23 @@
         </div>`;
     }).join('');
 
-    grid.querySelectorAll('.unit-card').forEach(card => {
-      card.addEventListener('click', () => {
+    if (!grid.dataset.bound) {
+      grid.addEventListener('click', (e) => {
+        const infoBtn = e.target.closest('.unit-info-btn');
+        if (infoBtn) {
+          e.stopPropagation();
+          openInfoModal(infoBtn.getAttribute('data-info-id'));
+          return;
+        }
+        const card = e.target.closest('.unit-card');
+        if (!card) return;
         currentUnitId = card.getAttribute('data-id');
         saveState();
         renderUnits();
         renderHero(true);
       });
-    });
-
-    grid.querySelectorAll('.unit-info-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const uid = btn.getAttribute('data-info-id');
-        openInfoModal(uid);
-      });
-    });
+      grid.dataset.bound = '1';
+    }
   }
 
   function renderHero(force) {
@@ -3091,14 +3097,19 @@
     const s = getStatus(unit.date, now);
 
     if (s.status === 'passed') {
-      nec.innerHTML = `
+      const finishedKey = `${currentUni}:${unit.id}:passed`;
+      if (nec.dataset.finishedKey !== finishedKey) {
+        nec.dataset.finishedKey = finishedKey;
+        nec.innerHTML = `
         <div class="finished-state">
           <div class="finished-icon">🎓</div>
           <div class="finished-title">${unit.name} সম্পন্ন হয়েছে</div>
           <div class="finished-sub">${UNIVERSITIES[currentUni].name}</div>
         </div>`;
+      }
       return;
     }
+    nec.dataset.finishedKey = '';
 
     const existingTitle = nec.querySelector('.exam-title');
     if (!force && existingTitle && existingTitle.textContent === unit.name) {
