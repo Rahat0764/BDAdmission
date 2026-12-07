@@ -165,6 +165,30 @@ export function recordVisit({ dateKey, ip, source, uni, ua }) {
   };
 }
 
+export function recordDownload({ dateKey, ip, app, version }) {
+  const store = readLocalStore();
+  if (!store.downloads) {
+    store.downloads = { total: 0, byApp: {}, byVersion: {}, ips: {}, days: {} };
+  }
+  const dl = store.downloads;
+  dl.total += 1;
+  const safeApp = app || 'unknown';
+  dl.byApp[safeApp] = (dl.byApp[safeApp] || 0) + 1;
+  if (version) dl.byVersion[version] = (dl.byVersion[version] || 0) + 1;
+  const safeIp = ip || 'Unknown';
+  dl.ips[safeIp] = (dl.ips[safeIp] || 0) + 1;
+  if (dateKey) dl.days[dateKey] = (dl.days[dateKey] || 0) + 1;
+  writeLocalStore(store);
+  return {
+    totalDownloads: dl.total,
+    appDownloads: dl.byApp[safeApp],
+    byApp: { ...dl.byApp },
+    byVersion: { ...dl.byVersion },
+    uniqueIpCount: Object.keys(dl.ips).length,
+    ipDownloads: dl.ips[safeIp]
+  };
+}
+
 export function getStatsForDate(dateKey) {
   const store = readLocalStore();
   const dayData = store[dateKey] || {

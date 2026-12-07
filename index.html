@@ -2172,7 +2172,7 @@
     }
   };
 
-  const APP_VERSION = 'v39';
+  const APP_VERSION = 'v40';
   if (safeGetStorage('vc_appVersion') !== APP_VERSION) {
     safeClearPrefix('vc_');
     safeSetStorage('vc_appVersion', APP_VERSION);
@@ -3157,7 +3157,7 @@
       : `<b>${toBnNum(md.days)}</b> দিন বাকি`;
 
     const installHtml = (!insideNativeApp && installApkUrl)
-      ? `<a class="install-pill" href="${installApkUrl}" target="_blank" rel="noopener noreferrer">${SVG_DOWNLOAD} Install App</a>`
+      ? `<a class="install-pill" href="${installApkUrl}${installApkUrl.includes('?') ? '&app=web' : '?app=web'}" target="_blank" rel="noopener noreferrer">${SVG_DOWNLOAD} Install App</a>`
       : '';
 
     nec.innerHTML = `
