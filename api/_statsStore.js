@@ -109,6 +109,56 @@ export async function sendTelegramAlert(text) {
   };
 }
 
+// Live GitHub download totals for the BDAdmissionApp releases, cached 60s
+// so repeated downloads do not hammer the GitHub API. An optional
+// GITHUB_TOKEN env var (read-only) raises the API rate limit; without it,
+// unauthenticated calls from shared IPs can hit the 60/hour limit.
+const GITHUB_RELEASES_URL = 'https://api.github.com/repos/Rahat0764/BDAdmissionApp/releases';
+let githubStatsCache = { stats: null, at: 0 };
+export async function getGithubDownloadStats() {
+  const now = Date.now();
+  if (githubStatsCache.stats !== null && now - githubStatsCache.at < 60000) {
+    return githubStatsCache.stats;
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 3000);
+  try {
+    const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'BDAdmission-download-tracker' };
+    const token = (process.env.GITHUB_TOKEN || '').trim();
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const resp = await fetch(GITHUB_RELEASES_URL, { headers, signal: controller.signal });
+    if (!resp.ok) return null;
+    const releases = await resp.json();
+    let total = 0;
+    const byVersion = [];
+    for (const rel of releases || []) {
+      let count = 0;
+      for (const asset of rel.assets || []) count += asset.download_count || 0;
+      total += count;
+      const version = String(rel.tag_name || '').replace(/^app-/, '');
+      if (version) byVersion.push({ version, count });
+    }
+    const stats = { total, byVersion };
+    githubStatsCache = { stats, at: now };
+    return stats;
+  } catch (e) {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export function getDownloadStats() {
+  const store = readLocalStore();
+  const dl = store.downloads || { total: 0, byApp: {}, byVersion: {}, ips: {}, days: {} };
+  return {
+    total: dl.total || 0,
+    byApp: { ...(dl.byApp || {}) },
+    byVersion: { ...(dl.byVersion || {}) },
+    uniqueIpCount: Object.keys(dl.ips || {}).length
+  };
+}
+
 function readLocalStore() {
   if (!globalThis.__bdAdmissionStats) {
     globalThis.__bdAdmissionStats = {};
