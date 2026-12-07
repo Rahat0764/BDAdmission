@@ -2172,7 +2172,7 @@
     }
   };
 
-  const APP_VERSION = 'v38';
+  const APP_VERSION = 'v39';
   if (safeGetStorage('vc_appVersion') !== APP_VERSION) {
     safeClearPrefix('vc_');
     safeSetStorage('vc_appVersion', APP_VERSION);
@@ -2249,15 +2249,38 @@
   const optionsList = document.getElementById('uniOptionsList');
   let dropdownOpen = false;
 
+  function getNextExamTime(key) {
+    const now = new Date();
+    const dates = (UNIVERSITIES[key].units || [])
+      .map(u => new Date(u.date))
+      .filter(d => !isNaN(d));
+    const upcoming = dates.filter(d => d >= now);
+    if (!upcoming.length) return null;
+    return Math.min(...upcoming.map(d => d.getTime()));
+  }
+
+  function sortKeysByNextExam(keys) {
+    return keys.slice().sort((a, b) => {
+      const na = getNextExamTime(a);
+      const nb = getNextExamTime(b);
+      if (na !== null && nb !== null) return (na - nb) || a.localeCompare(b);
+      if (na !== null) return -1;
+      if (nb !== null) return 1;
+      const la = Math.max(...(UNIVERSITIES[a].units || []).map(u => new Date(u.date).getTime()));
+      const lb = Math.max(...(UNIVERSITIES[b].units || []).map(u => new Date(u.date).getTime()));
+      return (lb - la) || a.localeCompare(b);
+    });
+  }
+
   function renderDropdownOptions(query) {
     const q = (query || '').trim().toLowerCase();
     searchClear.classList.toggle('visible', q.length > 0);
-    const keys = Object.keys(UNIVERSITIES).filter(key => {
+    const keys = sortKeysByNextExam(Object.keys(UNIVERSITIES).filter(key => {
       if (!q) return true;
       const u = UNIVERSITIES[key];
       const haystack = (key + ' ' + u.name + ' ' + (u.searchTerms || '')).toLowerCase();
       return haystack.includes(q);
-    });
+    }));
 
     if (!keys.length) {
       optionsList.innerHTML = `<div class="dropdown-empty">কোনো বিশ্ববিদ্যালয় পাওয়া যায়নি</div>`;
