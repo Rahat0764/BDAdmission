@@ -1,8 +1,40 @@
 import { getBdDateInfo, recordDownload, sendTelegramAlert } from './_statsStore.js';
 
+// Fallback only, used when the live GitHub count cannot be read.
 // GitHub release download counts counted before this endpoint went live
 // (v2.0.3: 20, v2.0.2: 3, v2.0.1: 3, v2.0.0: 4, checked 2026-12-07).
 const GITHUB_DOWNLOAD_BASELINE = 30;
+
+// Live GitHub total across all BDAdmissionApp releases, cached 60s so
+// repeated downloads do not hammer the GitHub API. Returns null when
+// the API cannot be reached (then the baseline fallback is used).
+let githubTotalCache = { total: null, at: 0 };
+async function getGithubDownloadTotal() {
+  const now = Date.now();
+  if (githubTotalCache.total !== null && now - githubTotalCache.at < 60000) {
+    return githubTotalCache.total;
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 3000);
+  try {
+    const resp = await fetch('https://api.github.com/repos/Rahat0764/BDAdmissionApp/releases', {
+      headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'BDAdmission-download-tracker' },
+      signal: controller.signal
+    });
+    if (!resp.ok) return null;
+    const releases = await resp.json();
+    let total = 0;
+    for (const rel of releases || []) {
+      for (const asset of rel.assets || []) total += asset.download_count || 0;
+    }
+    githubTotalCache = { total, at: now };
+    return total;
+  } catch (e) {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 function extractClientIp(req) {
   const xff = req.headers['x-forwarded-for'];
@@ -74,7 +106,13 @@ export default async function handler(req, res) {
     const locationText = [city, country].filter(Boolean).join(', ');
     const { dateKey, formattedTime } = getBdDateInfo();
     const stats = recordDownload({ dateKey, ip, app, version });
-    const total = GITHUB_DOWNLOAD_BASELINE + stats.totalDownloads;
+    const githubTotal = await getGithubDownloadTotal();
+    // GitHub counts this download only after the redirect completes, so
+    // the alert shows the live GitHub total including this download.
+    const total = githubTotal !== null ? githubTotal + 1 : GITHUB_DOWNLOAD_BASELINE + stats.totalDownloads;
+    const totalNote = githubTotal !== null
+      ? 'GitHub live, এই ডাউনলোড সহ'
+      : `GitHub ${GITHUB_DOWNLOAD_BASELINE} + এই লিংক দিয়ে ${stats.totalDownloads}`;
     const byApp = stats.byApp || {};
 
     const message = [
@@ -84,7 +122,7 @@ export default async function handler(req, res) {
       version ? `🆕 <b>ভার্সন:</b> ${escapeHtml(version)}${versionCode ? ` (${escapeHtml(versionCode)})` : ''}` : '',
       `🌍 <b>আইপি এড্রেস:</b> <code>${escapeHtml(ip)}</code>${locationText ? ` (${escapeHtml(locationText)})` : ''}`,
       `🕒 <b>সময়:</b> ${escapeHtml(formattedTime)}`,
-      `📊 <b>মোট ডাউনলোড:</b> ${total}টি (GitHub ${GITHUB_DOWNLOAD_BASELINE} + এই লিংক দিয়ে ${stats.totalDownloads})`,
+      `📊 <b>মোট ডাউনলোড:</b> ${total}টি (${escapeHtml(totalNote)})`,
       `📲 <b>এই লিংক দিয়ে:</b> নতুন ${byApp.new || 0} • পুরনো ${byApp.old || 0} • ওয়েব ${byApp.web || 0}`,
       `🧭 <b>ডিভাইস:</b> ${escapeHtml(shortText(ua, 180))}`
     ].filter(Boolean).join('\n');
