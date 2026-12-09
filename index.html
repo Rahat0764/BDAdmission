@@ -1267,6 +1267,215 @@
     gap: 6px;
   }
 
+  /* One-day user survey floating card (10 Dec 2026) */
+  .sv-overlay {
+    position: fixed; inset: 0; z-index: 300;
+    display: flex; align-items: center; justify-content: center;
+    padding: 14px;
+    background: rgba(2, 6, 23, 0.62);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    opacity: 0; visibility: hidden;
+    transition: opacity .3s ease, visibility .3s ease;
+    font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
+  }
+  .sv-overlay.open { opacity: 1; visibility: visible; }
+  .sv-card {
+    width: 100%; max-width: 560px; max-height: calc(100dvh - 28px);
+    overflow-y: auto; border-radius: 26px;
+    background: var(--modal-bg);
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    color: var(--text-primary);
+    transform: translateY(20px) scale(0.98);
+    transition: transform .35s cubic-bezier(.34, 1.3, .64, 1);
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+  .sv-card::-webkit-scrollbar { width: 4px; }
+  .sv-card::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 8px; }
+  .sv-overlay.open .sv-card { transform: translateY(0) scale(1); }
+  .sv-hero {
+    background: linear-gradient(120deg, var(--header-from), var(--header-to));
+    color: #fff; padding: 22px 26px 24px; position: relative; overflow: hidden;
+  }
+  .sv-hero:after {
+    content: ''; position: absolute; width: 260px; height: 260px;
+    border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 50%;
+    right: -120px; top: -120px;
+    box-shadow: 0 0 0 28px rgba(255, 255, 255, 0.03), 0 0 0 60px rgba(255, 255, 255, 0.02);
+    pointer-events: none;
+  }
+  .sv-hero-top { display: flex; align-items: center; gap: 9px; position: relative; z-index: 1; }
+  .sv-brand-icon {
+    width: 34px; height: 34px; border-radius: 10px; color: #fff;
+    display: grid; place-items: center;
+    background: linear-gradient(145deg, var(--accent-blue), #6366f1);
+    box-shadow: 0 8px 18px rgba(59, 130, 246, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+  .sv-brand-name { font-size: 15px; font-weight: 800; letter-spacing: -.2px; }
+  .sv-eyebrow { display: flex; align-items: center; gap: 7px; font-size: 12.5px; letter-spacing: .04em; color: #bfdbfe; font-weight: 700; margin-top: 16px; position: relative; z-index: 1; }
+  .sv-hero h1 { font-size: clamp(26px, 6vw, 34px); line-height: 1.3; margin: 8px 0 7px; letter-spacing: -.4px; position: relative; z-index: 1; }
+  .sv-hero p { color: #dbeafe; margin: 0; font-size: 14.5px; position: relative; z-index: 1; }
+  .sv-content { padding: 22px 24px; font-size: 15.5px; line-height: 1.75; }
+  .sv-intro p { margin: 0 0 10px; color: var(--text-secondary); }
+  .sv-intro strong { font-size: 17px; color: var(--text-primary); }
+  .sv-more-btn {
+    width: 100%; margin-top: 6px; padding: 13px 16px; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-family: inherit; font-size: 15px; font-weight: 800; color: var(--accent-blue-light);
+    background: linear-gradient(145deg, var(--accent-glow), transparent);
+    border: 1px solid var(--border-highlight); border-radius: 14px;
+    transition: transform .15s ease;
+  }
+  .sv-more-btn:hover { transform: translateY(-1px); }
+  .sv-more-chev { display: grid; place-items: center; transition: transform .35s ease; }
+  .sv-more-btn.open .sv-more-chev { transform: rotate(180deg); }
+  .sv-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
+  .sv-more.open { grid-template-rows: 1fr; }
+  .sv-more-inner { overflow: hidden; min-height: 0; }
+  .sv-more-intro { margin: 16px 0 4px; color: var(--text-secondary); font-size: 15px; }
+  .sv-more-title { font-size: 22px; line-height: 1.4; margin: 6px 0 6px; letter-spacing: -.25px; }
+  .sv-kicker { font-size: 11px; font-weight: 800; color: var(--accent-blue-light); letter-spacing: .14em; text-transform: uppercase; margin-top: 18px; }
+  .sv-section { border-top: 1px solid var(--border-color); margin-top: 22px; padding-top: 20px; }
+  .sv-section .sv-kicker { margin-top: 0; }
+  .sv-section h2 { font-size: 23px; line-height: 1.4; margin: 6px 0 10px; letter-spacing: -.25px; }
+  .sv-section > p { margin: 0 0 10px; color: var(--text-secondary); }
+  .sv-feature { display: flex; gap: 12px; padding: 15px 0; border-bottom: 1px solid var(--border-color); }
+  .sv-feature:last-child { border-bottom: 0; }
+  .sv-ficon {
+    width: 42px; height: 42px; flex: 0 0 42px; border-radius: 13px;
+    display: grid; place-items: center; color: var(--accent-blue-light);
+    background: linear-gradient(145deg, var(--accent-glow), transparent);
+    border: 1px solid var(--border-highlight);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  .sv-feature h3 { font-size: 17px; margin: 0 0 3px; line-height: 1.5; }
+  .sv-feature p { font-size: 14.5px; color: var(--text-secondary); margin: 0; }
+  .sv-ico { vertical-align: middle; flex-shrink: 0; }
+  .sv-widget { margin: 14px 0 8px; }
+  .sv-widget-pic {
+    position: relative; border-radius: 24px; overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+    container-type: inline-size;
+    background: #1e293b;
+  }
+  .sv-widget-pic img { display: block; width: 100%; height: auto; }
+  .sv-digit {
+    position: absolute; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    border-radius: 3cqw;
+    background: rgba(28, 38, 58, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    color: #fff; text-align: center;
+  }
+  .sv-digit b { font-size: 26px; font-size: 6.4cqw; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .sv-digit span { font-size: 12px; font-size: 2.9cqw; color: #a5c8ff; font-weight: 700; line-height: 1.3; }
+  .sv-pill {
+    position: absolute; display: flex; align-items: center; justify-content: center;
+    border-radius: 999px;
+    background: rgba(28, 38, 58, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    color: #fff; font-size: 13px; font-size: 3.1cqw; font-weight: 700;
+  }
+  .sv-widget-caption { text-align: center; margin-top: 10px; font-size: 15px; font-weight: 700; color: var(--text-secondary); letter-spacing: .02em; }
+  .sv-notice {
+    padding: 13px 14px; border: 1px solid var(--border-highlight); border-left: 3px solid var(--accent-blue);
+    border-radius: 12px; display: flex; align-items: flex-start; gap: 11px;
+    background: linear-gradient(145deg, var(--accent-glow), transparent);
+    font-size: 13.5px; margin: 16px 0 20px; color: var(--text-secondary);
+  }
+  .sv-notice .sv-ico { color: var(--accent-blue-light); margin-top: 3px; }
+  .sv-notice b { display: block; font-size: 14.5px; color: var(--text-primary); }
+  .sv-notice p { margin: 2px 0 0; }
+  .sv-rating {
+    text-align: center; border: 1px solid var(--border-color); border-radius: 16px;
+    padding: 18px 10px; margin: 0 0 20px; background: var(--modal-card-bg);
+  }
+  .sv-rating-title { font-size: 16.5px; font-weight: 700; }
+  .sv-stars { display: flex; justify-content: center; gap: 5px; margin: 10px 0; }
+  .sv-star { border: none; background: transparent; padding: 5px; color: var(--text-muted); border-radius: 7px; cursor: pointer; line-height: 0; transition: transform .18s cubic-bezier(.34, 1.56, .64, 1); }
+  .sv-star svg { width: 39px; height: 39px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linejoin: round; display: block; transition: fill .15s ease; }
+  .sv-star:hover { transform: scale(1.12) rotate(-4deg); }
+  .sv-star.selected { color: #f59e0b; }
+  .sv-star.selected svg { fill: #fbbf24; filter: drop-shadow(0 3px 10px rgba(251, 191, 36, 0.45)); }
+  .sv-hint { font-size: 13px; color: var(--text-muted); min-height: 24px; font-weight: 600; }
+  .sv-field { margin: 0 0 16px; }
+  .sv-field label { display: block; font-weight: 700; margin-bottom: 5px; font-size: 14.5px; }
+  .sv-optional { font-weight: 400; color: var(--text-muted); font-size: 13px; }
+  .sv-input {
+    width: 100%; padding: 11px 13px; border-radius: 12px;
+    background: var(--modal-kv-bg); color: var(--text-primary);
+    border: 1px solid var(--border-color); outline: none;
+    font-family: inherit; font-size: 15px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .sv-input::placeholder { color: var(--text-muted); }
+  .sv-input:focus { border-color: var(--accent-blue); box-shadow: 0 0 0 3px var(--accent-glow); }
+  textarea.sv-input { min-height: 104px; resize: vertical; line-height: 1.65; }
+  .sv-privacy { font-size: 12.5px; color: var(--text-muted); margin: 0 0 10px; }
+  .sv-error { font-size: 13px; font-weight: 700; color: #f87171; min-height: 20px; text-align: center; }
+  .sv-submit {
+    display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%;
+    background: linear-gradient(145deg, var(--accent-blue), #4f46e5); color: #fff;
+    font-family: inherit; font-weight: 800; font-size: 15.5px; border: 0; border-radius: 14px; padding: 14px;
+    cursor: pointer; box-shadow: 0 12px 28px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition: transform .15s ease, opacity .2s ease;
+  }
+  .sv-submit:hover:not(:disabled) { transform: translateY(-1px); }
+  .sv-submit:disabled { opacity: .5; cursor: not-allowed; }
+  .sv-wish {
+    text-align: center; padding: 24px 22px 28px;
+    background: linear-gradient(180deg, transparent, var(--accent-glow));
+    border-top: 1px solid var(--border-color);
+    font-size: 15.5px; line-height: 1.75;
+  }
+  .sv-wish .sv-ico { color: var(--accent-blue-light); margin: 0 auto 8px; }
+  .sv-wish h2 { font-size: 22px; line-height: 1.4; margin: 0 0 12px; }
+  .sv-wish p { font-size: 14.5px; max-width: 480px; margin: 0 auto 12px; color: var(--text-secondary); }
+  .sv-wish p strong { color: var(--text-primary); }
+  .sv-signature { margin-top: 18px; font-weight: 700; }
+  .sv-signature a { color: var(--accent-blue-light); text-decoration: none; }
+  .sv-signature a:hover { text-decoration: underline; }
+  .sv-success { padding: 40px 26px; text-align: center; font-size: 15.5px; line-height: 1.75; }
+  .sv-success-icon {
+    width: 76px; height: 76px; border-radius: 50%; margin: 0 auto 18px;
+    display: grid; place-items: center; color: #fff;
+    background: linear-gradient(145deg, #22c55e, #16a34a);
+    box-shadow: 0 14px 30px rgba(34, 197, 94, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+  .sv-success h1 { font-size: 27px; line-height: 1.4; margin: 0 0 12px; }
+  .sv-success p { max-width: 460px; margin: 0 auto 15px; color: var(--text-secondary); }
+  .sv-success p strong { color: var(--text-primary); }
+  .sv-success-stars { display: flex; justify-content: center; gap: 3px; margin: 4px 0 14px; }
+  .sv-success-stars svg { width: 26px; height: 26px; stroke-width: 1.5; stroke-linejoin: round; display: block; }
+  .sv-close-btn {
+    margin-top: 20px; padding: 13px 26px; border: 0; border-radius: 14px; cursor: pointer;
+    font-family: inherit; font-size: 15px; font-weight: 800; color: #fff;
+    background: linear-gradient(145deg, var(--accent-blue), #4f46e5);
+    box-shadow: 0 12px 28px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition: transform .15s ease;
+  }
+  .sv-close-btn:hover { transform: translateY(-1px); }
+  #surveySuccess[hidden] { display: none !important; }
+  @media (max-width: 560px) {
+    .sv-overlay { padding: 10px; }
+    .sv-card { max-height: calc(100dvh - 20px); border-radius: 22px; }
+    .sv-content { padding: 19px 16px; }
+    .sv-hero { padding: 19px 18px 20px; }
+    .sv-feature { gap: 10px; }
+    .sv-ficon { width: 38px; height: 38px; flex-basis: 38px; }
+    .sv-star svg { width: 34px; height: 34px; }
+    .sv-stars { gap: 2px; }
+    .sv-wish { padding: 21px 16px 24px; }
+    .sv-success { padding: 32px 16px; }
+  }
+
   .modal-info-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -1555,6 +1764,102 @@
   </div>
 </div>
 
+<!-- One-day User Survey Overlay (10 Dec 2026 only) -->
+<div class="sv-overlay" id="surveyOverlay" role="dialog" aria-modal="true" aria-label="ব্যবহারকারী মূল্যায়ন">
+  <div class="sv-card" id="surveyCard">
+    <article id="surveyPanel">
+      <div class="sv-hero">
+        <div class="sv-hero-top">
+          <span class="sv-brand-icon"><svg class="sv-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10 12 5l10 5-10 5-10-5Z M6 12v5c3 3 9 3 12 0v-5 M22 10v6"/></svg></span>
+          <span class="sv-brand-name">BD Admission</span>
+        </div>
+        <div class="sv-eyebrow"><svg class="sv-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-9 3v4l3 1"/></svg> বিশেষ মূল্যায়ন · ১০ ডিসেম্বর ২০২৬</div>
+        <h1>কেমন লাগছে BD Admission?</h1>
+        <p>আপনার এক মিনিটের মূল্যায়ন আমাদের জন্য অনেক মূল্যবান।</p>
+      </div>
+      <div class="sv-content">
+        <section class="sv-intro">
+          <p><strong>আসসালামু আলাইকুম, প্রিয় শিক্ষার্থী।</strong></p>
+          <p>বিশ্ববিদ্যালয়ে ভর্তির এই গুরুত্বপূর্ণ যাত্রায় BD Admission-এর সঙ্গে থাকার জন্য আপনাকে আন্তরিক ধন্যবাদ। আমাদের লক্ষ্য একটাই, তথ্য খোঁজার পরিবর্তে আপনি যেন আপনার মূল্যবান সময়টুকু নিজের প্রস্তুতিতে ব্যয় করতে পারেন।</p>
+        </section>
+        <button type="button" class="sv-more-btn" id="surveyMoreBtn" aria-expanded="false">
+          <span id="surveyMoreLabel">আমাদের ফিচারসমূহ দেখুন</span>
+          <span class="sv-more-chev"><svg class="sv-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="sv-more" id="surveyMore">
+          <div class="sv-more-inner">
+            <p class="sv-more-intro">ভর্তি পরীক্ষার প্রস্তুতির পাশাপাশি বিভিন্ন বিশ্ববিদ্যালয়ের আবেদন, প্রবেশপত্র ও পরীক্ষার সময়সূচির খোঁজ রাখা বেশ সময়সাপেক্ষ। এই কাজটিকে আরও সহজ, সুন্দর ও নির্ভরযোগ্য করে তোলার উদ্দেশ্যেই BD Admission-এর যাত্রা শুরু।</p>
+            <div class="sv-kicker">01 / Features</div>
+            <h2 class="sv-more-title">একনজরে আমাদের বর্তমান সুবিধাসমূহ</h2>
+            <div class="sv-feature"><span class="sv-ficon"><svg class="sv-ico" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 3v4M2 12v4m20-4v4M9 12h.01M15 12h.01M9 16h6"/></svg></span><div><h3>২৪ ঘণ্টা AI-চালিত তথ্য পর্যবেক্ষণ</h3><p>AI Agent-এর মাধ্যমে দিনরাত ভর্তি সংক্রান্ত তথ্য পর্যবেক্ষণ ও পর্যালোচনা করা হয়। নতুন বিজ্ঞপ্তি, সময়সূচির পরিবর্তন কিংবা গুরুত্বপূর্ণ আপডেট যথাসম্ভব দ্রুত ও নির্ভুলভাবে আপনার কাছে পৌঁছে দেওয়াই এর উদ্দেশ্য। প্রয়োজনে বিশ্ববিদ্যালয়ের অফিসিয়াল বিজ্ঞপ্তিও মিলিয়ে নেবেন।</p></div></div>
+            <div class="sv-feature"><span class="sv-ficon"><svg class="sv-ico" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 2 2 4-4M12 6h9M3 12l2 2 4-4m3 2h9M3 18l2 2 4-4m3 2h9"/></svg></span><div><h3>আবেদন তালিকা ও প্রবেশপত্র</h3><p>আবেদন তালিকার আইকনে চাপ দিলেই চলমান ও আসন্ন বিশ্ববিদ্যালয়গুলোর ভর্তি আবেদন, আবেদনের সময়সীমা এবং পরবর্তী আবেদনগুলোর তথ্য একসঙ্গে দেখতে পারবেন।</p><p style="margin-top:8px"><svg class="sv-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M5 15c0-2 6-2 6 0m3-5h4m-4 4h4"/></svg> <strong>Admit Card:</strong> একই তালিকায় প্রবেশপত্র প্রকাশ ও ডাউনলোডের সময়সূচি সংক্রান্ত উপলব্ধ তথ্যও রয়েছে। ফলে আবেদন থেকে প্রবেশপত্র সংগ্রহ পর্যন্ত গুরুত্বপূর্ণ ধাপগুলো সম্পর্কে সহজেই অবগত থাকতে পারবেন।</p></div></div>
+            <div class="sv-feature"><span class="sv-ficon"><svg class="sv-ico" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M9 2h6m-3 11V8m6-3 2-2"/></svg></span><div><h3>লাইভ অ্যাডমিশন কাউন্টডাউন</h3><p>কাঙ্ক্ষিত বিশ্ববিদ্যালয়ের ভর্তি পরীক্ষা পর্যন্ত কতটা সময় বাকি আছে, তা লাইভ কাউন্টডাউনের মাধ্যমে জানতে পারবেন। নিজের প্রস্তুতির সময় আরও কার্যকরভাবে পরিকল্পনা করুন।</p></div></div>
+            <div class="sv-feature"><span class="sv-ficon"><svg class="sv-ico" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 9-5 9 5H3Zm2 12h14M3 22h18M6 9v9m6-9v9m6-9v9"/></svg></span><div><h3>বিশ্ববিদ্যালয় ও ইউনিটভিত্তিক তথ্য</h3><p>বিভিন্ন বিশ্ববিদ্যালয়ের ভর্তি সংক্রান্ত তথ্য ও পরীক্ষার সময়সূচি ইউনিট অনুযায়ী আলাদাভাবে সাজানো হয়েছে, যাতে আপনার প্রয়োজনীয় তথ্য সহজেই খুঁজে পান।</p></div></div>
+            <div class="sv-feature"><span class="sv-ficon"><svg class="sv-ico" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h8"/></svg></span><div><h3>ভর্তি বিজ্ঞপ্তি ও গুরুত্বপূর্ণ তথ্য</h3><p>ভর্তি সংক্রান্ত বিজ্ঞপ্তি ও প্রয়োজনীয় আপডেট একটি কেন্দ্রীয় প্ল্যাটফর্মে সহজভাবে উপস্থাপন করা হয়।</p></div></div>
+            <div class="sv-feature"><span class="sv-ficon"><svg class="sv-ico" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span><div><h3>অ্যান্ড্রয়েড হোমস্ক্রিন উইজেট</h3><p>প্রতিবার অ্যাপ খোলার প্রয়োজন নেই। BD Admission-এর নিজস্ব উইজেট হোমস্ক্রিনে যুক্ত করে নির্বাচিত ভর্তি পরীক্ষার কাউন্টডাউন সরাসরি দেখতে পারবেন।</p></div></div>
+            <div class="sv-widget">
+            <div class="sv-widget-pic">
+              <img src="assets/survey-widget.jpg" alt="BD Admission হোমস্ক্রিন উইজেট, ঢাকা বিশ্ববিদ্যালয় A Unit কাউন্টডাউন">
+              <div class="sv-digit" style="left:3.83%;top:50.30%;width:22.67%;height:21.55%"><b id="svWd">০২</b><span>দিন</span></div>
+              <div class="sv-digit" style="left:27.06%;top:50.30%;width:22.77%;height:21.55%"><b id="svWh">১২</b><span>ঘণ্টা</span></div>
+              <div class="sv-digit" style="left:50.28%;top:50.30%;width:22.77%;height:21.55%"><b id="svWm">৪২</b><span>মিনিট</span></div>
+              <div class="sv-digit" style="left:73.50%;top:50.30%;width:22.77%;height:21.55%"><b id="svWs">১৫</b><span>সেকেন্ড</span></div>
+              <div class="sv-pill" id="svWp" style="left:3.83%;top:74.06%;width:21.52%;height:11.13%">৩ দিন বাকি</div>
+            </div>
+            <div class="sv-widget-caption">BD Admission</div>
+          </div>
+            <div class="sv-feature"><span class="sv-ficon"><svg class="sv-ico" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg></span><div><h3>ওয়েব ও অ্যান্ড্রয়েড অ্যাপ</h3><p>ওয়েবসাইট কিংবা অ্যান্ড্রয়েড অ্যাপ, আপনার সুবিধামতো প্ল্যাটফর্ম থেকে ভর্তি সংক্রান্ত তথ্য দেখুন।</p></div></div>
+          </div>
+        </div>
+        <section class="sv-section">
+          <div class="sv-kicker">02 / Evaluation</div>
+          <h2>আপনার অভিজ্ঞতা আমাদের জানান</h2>
+          <p>এতদিন BD Admission ব্যবহার করে আপনার অভিজ্ঞতা কেমন ছিল? আপনার সৎ মূল্যায়ন, গঠনমূলক সমালোচনা ও পরামর্শই এই প্ল্যাটফর্মকে আরও উন্নত করার অনুপ্রেরণা।</p>
+          <div class="sv-notice"><svg class="sv-ico" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><div><b>বিশেষ অনুরোধ</b><p>সকল ব্যবহারকারীর জন্য এই মূল্যায়নে একবার অংশগ্রহণ করা আবশ্যক। এটি শুধু আজ, ১০ ডিসেম্বর, উন্মুক্ত থাকবে। সফলভাবে জমা দেওয়ার পর আর প্রদর্শিত হবে না।</p></div></div>
+          <form id="surveyForm" novalidate>
+            <div class="sv-rating">
+              <div class="sv-rating-title" id="surveyRatingLabel">BD Admission-কে কত স্টার দেবেন? *</div>
+              <div class="sv-stars" id="surveyStars" role="radiogroup" aria-labelledby="surveyRatingLabel">
+              <button type="button" class="sv-star" role="radio" aria-checked="false" aria-label="১ স্টার"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1L12 2Z"/></svg></button>
+              <button type="button" class="sv-star" role="radio" aria-checked="false" aria-label="২ স্টার"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1L12 2Z"/></svg></button>
+              <button type="button" class="sv-star" role="radio" aria-checked="false" aria-label="৩ স্টার"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1L12 2Z"/></svg></button>
+              <button type="button" class="sv-star" role="radio" aria-checked="false" aria-label="৪ স্টার"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1L12 2Z"/></svg></button>
+              <button type="button" class="sv-star" role="radio" aria-checked="false" aria-label="৫ স্টার"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1L12 2Z"/></svg></button>
+              </div>
+              <div class="sv-hint" id="surveyRatingHint" aria-live="polite">একটি রেটিং নির্বাচন করুন</div>
+            </div>
+            <div class="sv-field"><label for="surveyName">আপনার নাম *</label><input class="sv-input" id="surveyName" name="name" autocomplete="name" maxlength="60" placeholder="আপনার পূর্ণ নাম লিখুন"></div>
+            <div class="sv-field"><label for="surveyEmail">ইমেইল ঠিকানা <span class="sv-optional">(ঐচ্ছিক)</span></label><input class="sv-input" id="surveyEmail" name="email" type="email" autocomplete="email" maxlength="120" placeholder="example@email.com"></div>
+            <div class="sv-field"><label for="surveyOpinion">আপনার মতামত ও পরামর্শ <span class="sv-optional">(ঐচ্ছিক)</span></label><textarea class="sv-input" id="surveyOpinion" name="opinion" maxlength="2000" placeholder="কোনো সমস্যা, নতুন ফিচারের প্রস্তাব কিংবা আপনার নিজস্ব মতামত থাকলে নির্দ্বিধায় লিখুন..."></textarea></div>
+            <p class="sv-privacy">আপনার মতামত সরাসরি আমাদের কাছে পৌঁছে যাবে।</p>
+            <div class="sv-error" id="surveyError"></div>
+            <button class="sv-submit" id="surveySubmitBtn" type="submit" disabled><svg class="sv-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4L22 2ZM11 13 22 2"/></svg> মূল্যায়ন জমা দিন</button>
+          </form>
+        </section>
+      </div>
+      <footer class="sv-wish">
+        <svg class="sv-ico" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10 12 5l10 5-10 5-10-5Z M6 12v5c3 3 9 3 12 0v-5 M22 10v6"/></svg>
+        <h2>ঢাকা বিশ্ববিদ্যালয়ের ভর্তি পরীক্ষার জন্য আন্তরিক শুভকামনা</h2>
+        <p>দীর্ঘদিনের পরিশ্রম, অসংখ্য নির্ঘুম রাত, ত্যাগ আর স্বপ্ন নিয়ে আপনারা আজ জীবনের একটি গুরুত্বপূর্ণ অধ্যায়ের দ্বারপ্রান্তে।</p>
+        <p>নিজের প্রস্তুতি ও সামর্থ্যের ওপর বিশ্বাস রাখুন। পরীক্ষার হলে শান্ত থাকুন, আত্মবিশ্বাসের সঙ্গে নিজের সর্বোচ্চটুকু দেওয়ার চেষ্টা করুন। দোয়া করি, আপনাদের সকলের পরিশ্রম সার্থক হোক এবং কাঙ্ক্ষিত বিশ্ববিদ্যালয়ের আঙিনায় শুরু হোক জীবনের নতুন অধ্যায়।</p>
+        <p><strong>স্বপ্নের পথে আপনাদের যাত্রা সফল ও সুন্দর হোক।</strong></p>
+        <div class="sv-signature">আন্তরিক শুভেচ্ছা ও শুভকামনায়,<br><a href="https://facebook.com/HarbingerX" target="_blank" rel="noopener noreferrer">- রাহাত আহমেদ</a></div>
+      </footer>
+    </article>
+    <article id="surveySuccess" hidden>
+      <section class="sv-success">
+        <div class="sv-success-icon"><svg class="sv-ico" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></div>
+        <h1 id="surveyThanksTitle">আন্তরিক ধন্যবাদ!</h1>
+        <div class="sv-success-stars" id="surveySuccessStars" aria-hidden="true"></div>
+        <p><strong>আপনার মূল্যায়ন সফলভাবে সম্পন্ন হয়েছে।</strong></p>
+        <p>আপনার মূল্যবান সময়, মতামত ও ভালোবাসার জন্য আন্তরিক কৃতজ্ঞতা। BD Admission-এর এই পথচলায় আপনার অংশগ্রহণ আমাদের জন্য অত্যন্ত মূল্যবান।</p>
+        <p>ঢাকা বিশ্ববিদ্যালয়ের আসন্ন ভর্তি পরীক্ষার জন্য রইল আন্তরিক দোয়া ও শুভকামনা। আপনার স্বপ্ন পূরণ হোক।</p>
+        <div class="sv-signature"><a href="https://facebook.com/HarbingerX" target="_blank" rel="noopener noreferrer">- রাহাত আহমেদ</a></div>
+        <button type="button" class="sv-close-btn" id="surveyCloseBtn">BD Admission ব্যবহার করুন</button>
+      </section>
+    </article>
+  </div>
+</div>
 <script>
   const toBnNum = n => n.toString().replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
   const fmtDate = d => new Date(d).toLocaleDateString('bn-BD', { day: 'numeric', month: 'long' });
@@ -2171,7 +2476,7 @@
     }
   };
 
-  const APP_VERSION = 'v42';
+  const APP_VERSION = 'v43';
   if (safeGetStorage('vc_appVersion') !== APP_VERSION) {
     safeClearPrefix('vc_');
     safeSetStorage('vc_appVersion', APP_VERSION);
@@ -3266,6 +3571,116 @@
   refresh(true);
   notifyVisitorEntry();
   setInterval(() => refresh(false), 1000);
+
+  /* User survey floating card: live now through 10 Dec 2026, once per user */
+  (function () {
+    var SURVEY_LAST_DATE = '2026-12-10';
+    var SURVEY_KEY = 'bd_survey_2026_12_10_done';
+    function bdDateKeyNow() {
+      try {
+        return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      } catch (e) { return ''; }
+    }
+    if (!bdDateKeyNow() || bdDateKeyNow() > SURVEY_LAST_DATE) return;
+    if (safeGetStorage(SURVEY_KEY) === 'done') return;
+    var overlay = document.getElementById('surveyOverlay');
+    if (!overlay) return;
+    var card = document.getElementById('surveyCard');
+    var form = document.getElementById('surveyForm');
+    var starsWrap = document.getElementById('surveyStars');
+    var starBtns = Array.prototype.slice.call(starsWrap.querySelectorAll('.sv-star'));
+    var hint = document.getElementById('surveyRatingHint');
+    var nameInput = document.getElementById('surveyName');
+    var emailInput = document.getElementById('surveyEmail');
+    var opinionInput = document.getElementById('surveyOpinion');
+    var errorEl = document.getElementById('surveyError');
+    var submitBtn = document.getElementById('surveySubmitBtn');
+    var moreBtn = document.getElementById('surveyMoreBtn');
+    var moreBox = document.getElementById('surveyMore');
+    var LABELS = ['একটি রেটিং নির্বাচন করুন', 'খুবই অসন্তোষজনক', 'উন্নতি প্রয়োজন', 'মোটামুটি ভালো', 'খুব ভালো', 'অসাধারণ'];
+    var rating = 0;
+    moreBtn.addEventListener('click', function () {
+      var open = moreBox.classList.toggle('open');
+      moreBtn.classList.toggle('open', open);
+      moreBtn.setAttribute('aria-expanded', String(open));
+      document.getElementById('surveyMoreLabel').textContent = open ? 'কম দেখুন' : 'আমাদের ফিচারসমূহ দেখুন';
+    });
+    function sync() {
+      submitBtn.disabled = !(rating && nameInput.value.trim());
+      hint.textContent = LABELS[rating];
+      starBtns.forEach(function (b, i) {
+        b.classList.toggle('selected', i < rating);
+        b.setAttribute('aria-checked', String(i + 1 === rating));
+      });
+    }
+    starBtns.forEach(function (btn, i) {
+      btn.addEventListener('click', function () { rating = i + 1; errorEl.textContent = ''; sync(); });
+    });
+    nameInput.addEventListener('input', sync);
+    var duExam = new Date('2026-12-12T11:00:00');
+    function pad2(n) { return toBnNum(String(n).padStart(2, '0')); }
+    function tickWidget() {
+      var diff = Math.max(0, duExam - new Date());
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor(diff % 86400000 / 3600000);
+      var m = Math.floor(diff % 3600000 / 60000);
+      var s = Math.floor(diff % 60000 / 1000);
+      document.getElementById('svWd').textContent = pad2(d);
+      document.getElementById('svWh').textContent = pad2(h);
+      document.getElementById('svWm').textContent = pad2(m);
+      document.getElementById('svWs').textContent = pad2(s);
+      var pillDays = Math.ceil(diff / 86400000);
+      document.getElementById('svWp').textContent = pillDays > 0 ? toBnNum(pillDays) + ' দিন বাকি' : 'আজই পরীক্ষা';
+    }
+    tickWidget();
+    var widgetTimer = setInterval(tickWidget, 1000);
+    function showSuccess() {
+      safeSetStorage(SURVEY_KEY, 'done');
+      document.getElementById('surveyThanksTitle').textContent = 'আন্তরিক ধন্যবাদ, ' + nameInput.value.trim() + '!';
+      var wrap = document.getElementById('surveySuccessStars');
+      wrap.innerHTML = '';
+      for (var i = 1; i <= 5; i++) {
+        var span = document.createElement('span');
+        span.style.color = i <= rating ? '#f59e0b' : 'var(--text-muted)';
+        span.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1L12 2Z" fill="' + (i <= rating ? '#fbbf24' : 'none') + '" stroke="currentColor"/></svg>';
+        wrap.appendChild(span);
+      }
+      document.getElementById('surveyPanel').hidden = true;
+      document.getElementById('surveySuccess').hidden = false;
+      card.scrollTop = 0;
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = nameInput.value.trim();
+      var email = emailInput.value.trim();
+      var opinion = opinionInput.value.trim();
+      if (!rating || !name) return;
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errorEl.textContent = 'ইমেইলটি সঠিক মনে হচ্ছে না, আবার দেখুন।';
+        emailInput.focus();
+        return;
+      }
+      errorEl.textContent = '';
+      submitBtn.disabled = true;
+      fetch('/api/survey', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ stars: rating, name: name, email: email, opinion: opinion })
+      }).then(function (r) {
+        if (!r.ok) throw new Error('survey failed');
+        showSuccess();
+      }).catch(function () {
+        submitBtn.disabled = false;
+        errorEl.textContent = 'জমা দেওয়া যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।';
+      });
+    });
+    document.getElementById('surveyCloseBtn').addEventListener('click', function () {
+      overlay.classList.remove('open');
+      clearInterval(widgetTimer);
+    });
+    sync();
+    setTimeout(function () { overlay.classList.add('open'); }, 700);
+  })();
 </script>
 </body>
 </html>
