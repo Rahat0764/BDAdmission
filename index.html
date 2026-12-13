@@ -1297,6 +1297,70 @@
   .sv-card::-webkit-scrollbar { width: 4px; }
   .sv-card::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 8px; }
   .sv-overlay.open .sv-card { transform: translateY(0) scale(1); }
+
+  /* Floating update window: once per user per version */
+  .uw-overlay {
+    position: fixed; inset: 0; z-index: 310;
+    display: flex; align-items: center; justify-content: center;
+    padding: 14px;
+    background: rgba(2, 6, 23, 0.45);
+    backdrop-filter: blur(10px) saturate(150%);
+    -webkit-backdrop-filter: blur(10px) saturate(150%);
+    opacity: 0; visibility: hidden;
+    transition: opacity .3s ease, visibility .3s ease;
+    font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
+  }
+  .uw-overlay.open { opacity: 1; visibility: visible; }
+  .uw-card {
+    width: 100%; max-width: 440px; max-height: calc(100dvh - 28px);
+    overflow-y: auto; border-radius: 22px;
+    background: var(--modal-bg);
+    background: color-mix(in srgb, var(--modal-bg) 66%, transparent);
+    backdrop-filter: blur(30px) saturate(185%);
+    -webkit-backdrop-filter: blur(30px) saturate(185%);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    color: var(--text-primary);
+    transform: translateY(16px) scale(0.985);
+    transition: transform .32s cubic-bezier(.34, 1.3, .64, 1);
+    scrollbar-width: thin;
+  }
+  .uw-overlay.open .uw-card { transform: translateY(0) scale(1); }
+  .uw-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 18px 22px 0;
+  }
+  .uw-eyebrow {
+    font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent-blue-light);
+  }
+  .uw-date { font-size: 12.5px; color: var(--text-secondary); opacity: .8; }
+  .uw-list { list-style: none; margin: 0; padding: 10px 12px 2px; }
+  .uw-list li {
+    display: flex; gap: 10px; align-items: center;
+    font-size: 15px; line-height: 1.65; color: var(--text-secondary);
+    padding: 11px 10px; border-radius: 12px;
+  }
+  .uw-list li + li { border-top: 1px solid var(--border-color); }
+  .uw-list li.uw-clickable { cursor: pointer; }
+  .uw-list li.uw-clickable:hover { background: var(--accent-glow); }
+  .uw-list li.uw-clickable:active { transform: scale(0.99); }
+  .uw-logo {
+    flex: none; width: 42px; height: 42px; border-radius: 11px;
+    background: #fff; display: grid; place-items: center; padding: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  }
+  .uw-logo img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .uw-chev { flex: none; margin-left: auto; color: var(--accent-blue-light); display: grid; place-items: center; }
+  .uw-footer { padding: 14px 22px 20px; }
+  .uw-btn {
+    width: 100%; padding: 13px 16px; cursor: pointer;
+    font-family: inherit; font-size: 15.5px; font-weight: 800; color: #fff;
+    background: linear-gradient(145deg, var(--accent-blue), #6366f1);
+    border: none; border-radius: 13px;
+    box-shadow: 0 10px 24px rgba(59, 130, 246, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+  .uw-btn:active { transform: scale(0.985); }
   .sv-hero {
     background: linear-gradient(120deg, var(--header-from), var(--header-to));
     color: #fff; padding: 22px 26px 24px; position: relative; overflow: hidden;
@@ -1858,6 +1922,19 @@
         <button type="button" class="sv-close-btn" id="surveyCloseBtn">BD Admission ব্যবহার করুন</button>
       </section>
     </article>
+  </div>
+</div>
+
+<div class="uw-overlay" id="updateOverlay" role="dialog" aria-modal="true" aria-label="New update">
+  <div class="uw-card">
+    <div class="uw-head">
+      <span class="uw-eyebrow">New update</span>
+      <span class="uw-date" id="updateDate"></span>
+    </div>
+    <ul class="uw-list" id="updateList"></ul>
+    <div class="uw-footer">
+      <button class="uw-btn" id="updateCloseBtn" type="button">Got it</button>
+    </div>
   </div>
 </div>
 <script>
@@ -2479,7 +2556,7 @@
     }
   };
 
-  const APP_VERSION = 'v44';
+  const APP_VERSION = 'v45';
   if (safeGetStorage('vc_appVersion') !== APP_VERSION) {
     safeClearPrefix('vc_');
     safeSetStorage('vc_appVersion', APP_VERSION);
@@ -3683,6 +3760,68 @@
     });
     sync();
     setTimeout(function () { overlay.classList.add('open'); }, 700);
+  })();
+
+  /* Floating update window: once per user per version */
+  (function () {
+    var WHATS_NEW = {
+      'v45': {
+        date: '14 December 2026',
+        items: [
+          { text: 'জগন্নাথ বিশ্ববিদ্যালয়ের (JnU) প্রবেশপত্র ডাউনলোডের কাউন্টডাউন যোগ হয়েছে, ১৮ থেকে ২৫ ডিসেম্বর ২০২৬ পর্যন্ত।', uni: 'JnU' }
+        ]
+      }
+    };
+    var entry = WHATS_NEW[APP_VERSION];
+    if (!entry || !entry.items || !entry.items.length) return;
+    var SEEN_KEY = 'bd_update_seen';
+    if (safeGetStorage(SEEN_KEY) === APP_VERSION) return;
+    var overlay = document.getElementById('updateOverlay');
+    if (!overlay) return;
+    document.getElementById('updateDate').textContent = entry.date || '';
+    var list = document.getElementById('updateList');
+    function close() {
+      safeSetStorage(SEEN_KEY, APP_VERSION);
+      overlay.classList.remove('open');
+    }
+    entry.items.forEach(function (item) {
+      var li = document.createElement('li');
+      if (item.uni && UNIVERSITIES[item.uni] && UNIVERSITIES[item.uni].logo) {
+        var logoBox = document.createElement('span');
+        logoBox.className = 'uw-logo';
+        var logoImg = document.createElement('img');
+        logoImg.src = UNIVERSITIES[item.uni].logo;
+        logoImg.alt = item.uni;
+        logoImg.onerror = function () { logoBox.style.display = 'none'; };
+        logoBox.appendChild(logoImg);
+        li.appendChild(logoBox);
+      }
+      var span = document.createElement('span');
+      span.textContent = item.text;
+      li.appendChild(span);
+      if (item.uni && UNIVERSITIES[item.uni]) {
+        li.className = 'uw-clickable';
+        var chev = document.createElement('span');
+        chev.className = 'uw-chev';
+        chev.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
+        li.appendChild(chev);
+        li.addEventListener('click', function () {
+          close();
+          currentUni = item.uni;
+          currentUnitId = null;
+          refresh(true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+      list.appendChild(li);
+    });
+    document.getElementById('updateCloseBtn').addEventListener('click', close);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+    setTimeout(function () {
+      var s = document.getElementById('surveyOverlay');
+      if (s && s.classList.contains('open')) return;
+      overlay.classList.add('open');
+    }, 1200);
   })();
 </script>
 </body>
