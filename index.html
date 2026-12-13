@@ -1925,10 +1925,10 @@
   </div>
 </div>
 
-<div class="uw-overlay" id="updateOverlay" role="dialog" aria-modal="true" aria-label="New update">
+<div class="uw-overlay" id="updateOverlay" role="dialog" aria-modal="true" aria-label="Notice">
   <div class="uw-card">
     <div class="uw-head">
-      <span class="uw-eyebrow">New update</span>
+      <span class="uw-eyebrow">Notice</span>
       <span class="uw-date" id="updateDate"></span>
     </div>
     <ul class="uw-list" id="updateList"></ul>
@@ -2556,7 +2556,7 @@
     }
   };
 
-  const APP_VERSION = 'v45';
+  const APP_VERSION = 'v46';
   if (safeGetStorage('vc_appVersion') !== APP_VERSION) {
     safeClearPrefix('vc_');
     safeSetStorage('vc_appVersion', APP_VERSION);
@@ -3765,10 +3765,10 @@
   /* Floating update window: once per user per version */
   (function () {
     var WHATS_NEW = {
-      'v45': {
+      'v46': {
         date: '14 December 2026',
         items: [
-          { text: 'জগন্নাথ বিশ্ববিদ্যালয়ের (JnU) প্রবেশপত্র ডাউনলোডের কাউন্টডাউন যোগ হয়েছে, ১৮ থেকে ২৫ ডিসেম্বর ২০২৬ পর্যন্ত।', uni: 'JnU' }
+          { text: 'জগন্নাথ বিশ্ববিদ্যালয়ের (JnU) প্রবেশপত্র ডাউনলোডের কাউন্টডাউন যোগ হয়েছে, ১৮ থেকে ২৫ ডিসেম্বর ২০২৬ পর্যন্ত।', uni: 'JNU' }
         ]
       }
     };
