@@ -2269,9 +2269,19 @@
     }
   };
 
-  const APP_VERSION = 'v62';
+  const APP_VERSION = 'v63';
   if (safeGetStorage('vc_appVersion') !== APP_VERSION) {
+    // Keep the user's last selected university/unit across updates
+    const keepUni = safeGetStorage('vc_uni');
+    const keepUnits = {};
+    try {
+      Object.keys(localStorage).forEach(function (k) {
+        if (k.indexOf('vc_unit_') === 0) keepUnits[k] = localStorage.getItem(k);
+      });
+    } catch (e) {}
     safeClearPrefix('vc_');
+    if (keepUni) safeSetStorage('vc_uni', keepUni);
+    Object.keys(keepUnits).forEach(function (k) { safeSetStorage(k, keepUnits[k]); });
     safeSetStorage('vc_appVersion', APP_VERSION);
   }
 
@@ -2299,12 +2309,25 @@
 
   let currentUni = getUniFromPath();
   const uniCameFromUrl = !!currentUni;
+  let defaultUnitId = null;
   if (!currentUni) {
     currentUni = safeGetStorage('vc_uni');
-    if (!currentUni || !UNIVERSITIES[currentUni]) currentUni = 'DU';
+    if (!currentUni || !UNIVERSITIES[currentUni]) {
+      // First visit: open the university whose exam comes next
+      const nowMs = Date.now();
+      let best = null;
+      Object.keys(UNIVERSITIES).forEach(function (key) {
+        UNIVERSITIES[key].units.forEach(function (u) {
+          const t = new Date(u.date).getTime();
+          if (t > nowMs && (!best || t < best.t)) best = { key: key, unitId: u.id, t: t };
+        });
+      });
+      if (best) { currentUni = best.key; defaultUnitId = best.unitId; }
+      else currentUni = 'DU';
+    }
   }
 
-  let currentUnitId = null;
+  let currentUnitId = defaultUnitId;
   if (uniCameFromUrl) {
     const hashCode = getUnitCodeFromHash();
     if (hashCode) {
